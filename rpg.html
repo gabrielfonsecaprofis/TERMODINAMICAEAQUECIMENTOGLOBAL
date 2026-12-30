@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#061c18">
+    <title>TermoPráxis RPG — Crônicas do Equilíbrio Térmico</title>
+
+    <!-- Fontes opcionais (com fallback offline completo em rpg-style.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="rpg-style.css">
+</head>
+<body>
+
+    <!-- Notificações Toast (não bloqueantes) -->
+    <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+    <!-- ===================================================================
+         TELA 1: INÍCIO, IDENTIFICAÇÃO E SELEÇÃO DOS 4 PERSONAGENS
+         =================================================================== -->
+    <section id="screen-title" class="app-screen active no-print" aria-label="Tela inicial e seleção de personagem">
+        <div class="title-shell">
+            <header class="title-header">
+                <div class="title-brand-row">
+                    <span class="pixel-badge badge-emerald">TERMOPRÁXIS 2.0 • TFC + 3MP FRACTAIS</span>
+                    <a href="index.html" class="back-portal-link" title="Voltar ao Portal TermoPráxis">← Portal TermoPráxis</a>
+                </div>
+                <h1 class="game-main-title">CRÔNICAS DO EQUILÍBRIO</h1>
+                <p class="game-main-subtitle">
+                    RPG educativo de Física Térmica, Clima e Justiça Socioambiental. Explore 4 territórios vivos,
+                    meça fenômenos reais, dialogue com a comunidade e enfrente dilemas onde cada escolha transforma o mapa e o futuro.
+                </p>
+            </header>
+
+            <!-- Barra de Identificação + Continuar Save -->
+            <div class="title-setup-bar">
+                <div class="setup-inputs">
+                    <div class="input-group">
+                        <label for="input-student-name">Nome do(a) Estudante ou Equipe *</label>
+                        <input id="input-student-name" type="text" maxlength="64" placeholder="Ex.: Ana e Lucas (Dupla 3)" autocomplete="off">
+                    </div>
+                    <div class="input-group input-group-sm">
+                        <label for="input-student-class">Turma</label>
+                        <input id="input-student-class" type="text" maxlength="32" placeholder="Ex.: 2º A / Fluxo IV" autocomplete="off">
+                    </div>
+                </div>
+
+                <div id="continue-save-box" class="continue-save-box hidden">
+                    <div class="save-meta">
+                        <span class="save-label">PARTIDA SALVA ENCONTRADA</span>
+                        <span id="save-meta-info" class="save-meta-info">—</span>
+                    </div>
+                    <div class="save-actions">
+                        <button type="button" id="btn-continue-game" class="pixel-btn btn-cyan">▶ Continuar</button>
+                        <button type="button" id="btn-delete-save" class="pixel-btn btn-ghost-danger" title="Apagar jogo salvo">✕</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seleção Visual dos 4 Personagens Jogáveis -->
+            <div class="char-select-section">
+                <div class="section-heading-row">
+                    <h2>Escolha quem vai conduzir esta jornada</h2>
+                    <span class="hint-chip">Sua escolha altera mecânicas, diálogos e epílogo</span>
+                </div>
+
+                <div id="char-select-grid" class="char-select-grid" role="radiogroup" aria-label="Personagens jogáveis">
+                    <!-- Personagem 1: Lia -->
+                    <article class="char-card selected" data-char-id="lia" tabindex="0" role="radio" aria-checked="true">
+                        <div class="char-card-top">
+                            <div class="char-canvas-frame frame-cyan">
+                                <canvas class="char-preview-canvas" data-sprite="lia" width="48" height="48"></canvas>
+                            </div>
+                            <div class="char-identity">
+                                <h3 class="char-name">Lia</h3>
+                                <span class="char-role role-cyan">Investigadora Empírica</span>
+                                <span class="char-tool">Ferramenta: Termômetro Laser IR</span>
+                            </div>
+                        </div>
+                        <p class="char-desc">
+                            <strong>Propósito:</strong> Desvendar o mundo com medições rigorosas.<br>
+                            <strong>Forma de agir:</strong> Testa hipóteses na prática antes de debater.<br>
+                            <strong>Motivação:</strong> Combater achismos e desinformação climática.
+                        </p>
+                        <div class="char-traits">
+                            <span class="trait trait-pro">+ Laser IR revela dados ocultos e fraquezas térmicas</span>
+                            <span class="trait trait-con">− Maior desgaste de coesão em negociações políticas</span>
+                        </div>
+                    </article>
+
+                    <!-- Personagem 2: Cauã -->
+                    <article class="char-card" data-char-id="caua" tabindex="0" role="radio" aria-checked="false">
+                        <div class="char-card-top">
+                            <div class="char-canvas-frame frame-emerald">
+                                <canvas class="char-preview-canvas" data-sprite="caua" width="48" height="48"></canvas>
+                            </div>
+                            <div class="char-identity">
+                                <h3 class="char-name">Cauã</h3>
+                                <span class="char-role role-emerald">Mobilizador Comunitário</span>
+                                <span class="char-tool">Ferramenta: Caderno de Escuta</span>
+                            </div>
+                        </div>
+                        <p class="char-desc">
+                            <strong>Propósito:</strong> Construir soluções coletivas sem deixar ninguém para trás.<br>
+                            <strong>Forma de agir:</strong> Escuta ativa, mediação de conflitos e mutirões.<br>
+                            <strong>Motivação:</strong> Justiça climática nos bairros mais quentes.
+                        </p>
+                        <div class="char-traits">
+                            <span class="trait trait-pro">+ Recruta aliados com facilidade e reduz atrito social</span>
+                            <span class="trait trait-con">− Sem dicas técnicas extras nos enigmas de Física</span>
+                        </div>
+                    </article>
+
+                    <!-- Personagem 3: Tainá -->
+                    <article class="char-card" data-char-id="taina" tabindex="0" role="radio" aria-checked="false">
+                        <div class="char-card-top">
+                            <div class="char-canvas-frame frame-amber">
+                                <canvas class="char-preview-canvas" data-sprite="taina" width="48" height="48"></canvas>
+                            </div>
+                            <div class="char-identity">
+                                <h3 class="char-name">Tainá</h3>
+                                <span class="char-role role-amber">Construtora Inventiva</span>
+                                <span class="char-tool">Ferramenta: Kit de Protótipos</span>
+                            </div>
+                        </div>
+                        <p class="char-desc">
+                            <strong>Propósito:</strong> Transformar teoria térmica em soluções físicas reais.<br>
+                            <strong>Forma de agir:</strong> Mão na massa, protótipos e engenharia de baixo custo.<br>
+                            <strong>Motivação:</strong> Adaptar escolas e casas contra o calor extremo.
+                        </p>
+                        <div class="char-traits">
+                            <span class="trait trait-pro">+ Reduz custo de obras e libera adaptações no mapa</span>
+                            <span class="trait trait-con">− Perde mais coesão social se agir sem dialogar antes</span>
+                        </div>
+                    </article>
+
+                    <!-- Personagem 4: Beto -->
+                    <article class="char-card" data-char-id="beto" tabindex="0" role="radio" aria-checked="false">
+                        <div class="char-card-top">
+                            <div class="char-canvas-frame frame-purple">
+                                <canvas class="char-preview-canvas" data-sprite="beto" width="48" height="48"></canvas>
+                            </div>
+                            <div class="char-identity">
+                                <h3 class="char-name">Beto</h3>
+                                <span class="char-role role-purple">Estrategista Cívico</span>
+                                <span class="char-tool">Ferramenta: Painel Orçamentário</span>
+                            </div>
+                        </div>
+                        <p class="char-desc">
+                            <strong>Propósito:</strong> Converter ciência em políticas públicas permanentes.<br>
+                            <strong>Forma de agir:</strong> Analisa orçamento, leis e impacto em larga escala.<br>
+                            <strong>Motivação:</strong> Cobrar responsabilidade real do poder público.
+                        </p>
+                        <div class="char-traits">
+                            <span class="trait trait-pro">+ Libera rotas institucionais e emendas na Fase 4</span>
+                            <span class="trait trait-con">− Começa com menos confiança comunitária nas fases locais</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <footer class="title-footer">
+                <div class="controls-legend">
+                    <span><strong>Teclado:</strong> WASD / Setas (Mover) • Z / Enter (Interagir) • X / I (Ferramenta) • M / Esc (Diário)</span>
+                    <span><strong>Celular:</strong> D-pad + botões ergonômicos A / B / Menu integrados na tela</span>
+                </div>
+                <button type="button" id="btn-start-game" class="pixel-btn btn-primary btn-lg">
+                    ▶ INICIAR JORNADA COM <span id="selected-char-btn-name">LIA</span>
+                </button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         TELA 2: EXPLORAÇÃO 2D PIXEL ART (STARDEW VALLEY) + HUD + DIÁLOGO
+         =================================================================== -->
+    <section id="screen-game" class="app-screen no-print" aria-label="Tela de exploração do mapa">
+
+        <!-- HUD Compacto Superior -->
+        <header id="hud-top" class="hud-top">
+            <div class="hud-top-row">
+                <div class="hud-phase-block">
+                    <span id="hud-char-badge" class="hud-char-pill">Lia</span>
+                    <div class="hud-phase-texts">
+                        <strong id="hud-phase-name" class="hud-phase-name">Fase 1: Escola &amp; Pátio</strong>
+                        <span id="hud-phase-tag" class="hud-phase-tag">Caso 1 • Conforto Térmico</span>
+                    </div>
+                </div>
+
+                <div class="hud-actions">
+                    <button type="button" id="btn-open-journal" class="hud-icon-btn" title="Diário, Travessias e Glossário Físico (M)">
+                        📖 <span>Diário</span>
+                    </button>
+                    <button type="button" id="btn-toggle-sound" class="hud-icon-btn" title="Ativar/Desativar Som 8-bit">
+                        🔊 <span id="sound-status-text">Som</span>
+                    </button>
+                    <button type="button" id="btn-save-game" class="hud-icon-btn" title="Salvar Progresso">
+                        💾 <span>Salvar</span>
+                    </button>
+                    <button type="button" id="btn-open-menu" class="hud-icon-btn btn-subtle" title="Menu e Tela Inicial">
+                        ☰
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Variáveis Acopladas (Clima, Fisiologia e Governança) -->
+            <div class="hud-metrics-strip" aria-label="Variáveis termodinâmicas e sociais acopladas">
+                <div class="metric-pill metric-climate" title="Temperatura média global (equilíbrio natural ~15,0 °C)">
+                    <span class="m-label">🌍 Clima</span>
+                    <strong id="hud-temp-global" class="m-val">15,1°C</strong>
+                </div>
+                <div class="metric-pill metric-albedo" title="Albedo planetário/local (α: fração de luz solar refletida)">
+                    <span class="m-label">☀ Albedo α</span>
+                    <strong id="hud-albedo" class="m-val">0,30</strong>
+                </div>
+                <div class="metric-pill metric-co2" title="Concentração de Gases de Efeito Estufa (CO₂ eq.)">
+                    <span class="m-label">☁ GEE</span>
+                    <strong id="hud-co2" class="m-val">422 ppm</strong>
+                </div>
+                <div class="metric-pill metric-body" title="Temperatura corporal média da comunidade (homeostase ~36,8 °C)">
+                    <span class="m-label">🧍 Corpo</span>
+                    <strong id="hud-temp-body" class="m-val">36,8°C</strong>
+                </div>
+                <div class="metric-pill metric-water" title="Reserva hídrica e capacidade de evaporação do suor">
+                    <span class="m-label">💧 Água</span>
+                    <strong id="hud-reserve" class="m-val">80%</strong>
+                </div>
+                <div class="metric-pill metric-budget" title="Orçamento público disponível para intervenções">
+                    <span class="m-label">💰 Caixa</span>
+                    <strong id="hud-budget" class="m-val">R$ 85B</strong>
+                </div>
+                <div class="metric-pill metric-cohesion" title="Coesão social e confiança comunitária">
+                    <span class="m-label">🤝 Coesão</span>
+                    <strong id="hud-cohesion" class="m-val">58%</strong>
+                </div>
+            </div>
+
+            <!-- Alerta dinâmico de acoplamento ou objetivo atual -->
+            <div class="hud-subbar">
+                <div id="objective-bar" class="objective-text">
+                    <span class="obj-dot"></span>
+                    <span id="objective-label">Explore o pátio da escola, converse com Maya e o Zelador Davi e investigue o calor na sala.</span>
+                </div>
+                <div id="hud-coupling-alert" class="coupling-alert hidden">
+                    ⚠ Acoplamento Clima→Corpo ativo!
+                </div>
+            </div>
+        </header>
+
+        <!-- Área do Mapa 2D (Canvas Pixel Art) -->
+        <main class="world-stage">
+            <div id="world-canvas-wrapper" class="world-canvas-wrapper">
+                <canvas id="world-canvas" width="480" height="320" aria-label="Mapa 2D em pixel art"></canvas>
+
+                <!-- Balão flutuante de interação no mapa -->
+                <div id="interact-prompt" class="interact-prompt hidden" aria-live="polite">
+                    <span class="key-cap">A / E</span>
+                    <span id="interact-prompt-label">Examinar</span>
+                </div>
+
+                <!-- Leitura do Termômetro Laser IR / Ferramenta -->
+                <div id="ir-scan-hud" class="ir-scan-hud hidden" aria-live="polite">
+                    <div class="ir-header">
+                        <span class="ir-dot"></span>
+                        <strong id="ir-target-name">SUPERFÍCIE</strong>
+                    </div>
+                    <div class="ir-readings">
+                        <span id="ir-temp-val">25,0 °C</span>
+                        <span id="ir-albedo-val">α = 0,30</span>
+                    </div>
+                    <p id="ir-note-text" class="ir-note-text"></p>
+                </div>
+
+                <!-- Caixa de Diálogo estilo RPG / Undertale sobreposta ao rodapé do palco -->
+                <div id="dialogue-overlay" class="dialogue-overlay hidden" role="dialog" aria-modal="false" aria-label="Diálogo">
+                    <div class="dialogue-box">
+                        <div class="dialogue-top-row">
+                            <div class="dialogue-portrait-frame">
+                                <canvas id="dialogue-portrait" width="64" height="64"></canvas>
+                            </div>
+                            <div class="dialogue-body">
+                                <div class="dialogue-header-line">
+                                    <strong id="dialogue-speaker" class="dialogue-speaker">Maya</strong>
+                                    <span id="dialogue-mood-tag" class="dialogue-mood-tag">Atenta</span>
+                                </div>
+                                <p id="dialogue-text" class="dialogue-text"></p>
+                                <div id="dialogue-next-hint" class="dialogue-next-hint">▼ Toque ou pressione Z / Enter</div>
+                            </div>
+                        </div>
+                        <div id="dialogue-choices" class="dialogue-choices hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Controles Touch Ergonômicos (Celular/Tablet) + Barra de Dica (Desktop) -->
+        <footer class="game-footer-controls">
+            <div id="touch-controls" class="touch-controls" aria-label="Controles de toque">
+                <!-- D-Pad Direcional -->
+                <div class="dpad-cluster">
+                    <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Mover para cima">▲</button>
+                    <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Mover para esquerda">◀</button>
+                    <div class="dpad-center" aria-hidden="true"></div>
+                    <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Mover para direita">▶</button>
+                    <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Mover para baixo">▼</button>
+                </div>
+
+                <!-- Botão Central de Menu -->
+                <div class="mid-touch-cluster">
+                    <button type="button" id="btn-touch-menu" class="touch-pill-btn">MENU / DIÁRIO</button>
+                    <span id="touch-phase-mini" class="touch-phase-mini">Fase 1 / 4</span>
+                </div>
+
+                <!-- Botões A (Interagir) e B (Ferramenta / Termômetro) -->
+                <div class="ab-cluster">
+                    <button type="button" id="btn-touch-b" class="action-round-btn btn-b" aria-label="Usar ferramenta ou termômetro">
+                        <span class="ab-letter">B</span>
+                        <span id="btn-touch-b-label" class="ab-sub">Laser IR</span>
+                    </button>
+                    <button type="button" id="btn-touch-a" class="action-round-btn btn-a" aria-label="Interagir ou confirmar">
+                        <span class="ab-letter">A</span>
+                        <span class="ab-sub">Agir</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="desktop-controls-hint">
+                <span><strong>WASD / Setas:</strong> Caminhar</span>
+                <span><strong>Z / Enter / Espaço:</strong> Interagir e Avançar</span>
+                <span><strong>X / I:</strong> Ferramenta (Laser IR / Escuta / Kit / Painel)</span>
+                <span><strong>M / Esc:</strong> Diário &amp; Glossário</span>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ===================================================================
+         TELA 3: ENCONTRO / COMBATE ESTILO UNDERTALE
+         =================================================================== -->
+    <section id="screen-encounter" class="app-screen no-print" aria-label="Encontro dramático estilo Undertale">
+        <div class="encounter-shell">
+            <!-- Cabeçalho do Encontro -->
+            <header class="enc-header">
+                <div class="enc-enemy-meta">
+                    <span id="enc-moment-badge" class="pixel-badge badge-amber">ENCONTRO • 2º MOMENTO</span>
+                    <h2 id="enc-enemy-name" class="enc-enemy-name">A Fornalha do Fibrocimento</h2>
+                    <p id="enc-enemy-sub" class="enc-enemy-sub">Sobrecarga térmica sob telhado escuro</p>
+                </div>
+
+                <div class="enc-mini-metrics" id="enc-mini-metrics">
+                    <span class="enc-stat">🌍 <strong id="enc-val-tg">15,1°C</strong></span>
+                    <span class="enc-stat">🧍 <strong id="enc-val-tb">36,8°C</strong></span>
+                    <span class="enc-stat">💧 <strong id="enc-val-water">80%</strong></span>
+                    <span class="enc-stat">💰 <strong id="enc-val-budget">R$ 85B</strong></span>
+                    <span class="enc-stat">🤝 <strong id="enc-val-cohesion">58%</strong></span>
+                </div>
+            </header>
+
+            <!-- Barras de Estabilidade Física e Tensão Social do Oponente -->
+            <div class="enc-bars-grid">
+                <div class="enc-bar-card">
+                    <div class="enc-bar-head">
+                        <span>ESTABILIDADE FÍSICA DO CENÁRIO</span>
+                        <strong id="enc-stability-val">20 / 100</strong>
+                    </div>
+                    <div class="enc-bar-track">
+                        <div id="enc-stability-bar" class="enc-bar-fill fill-stability" style="width: 20%;"></div>
+                    </div>
+                </div>
+                <div class="enc-bar-card">
+                    <div class="enc-bar-head">
+                        <span>TENSÃO SOCIAL / RESISTÊNCIA</span>
+                        <strong id="enc-tension-val">60 / 100</strong>
+                    </div>
+                    <div class="enc-bar-track">
+                        <div id="enc-tension-bar" class="enc-bar-fill fill-tension" style="width: 60%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palco Visual do Oponente + Aliados Presentes -->
+            <div class="enc-visual-stage">
+                <canvas id="encounter-enemy-canvas" width="240" height="128" aria-label="Retrato animado do desafio"></canvas>
+                <div id="enc-speech-bubble" class="enc-speech-bubble hidden"></div>
+                <div id="enc-allies-strip" class="enc-allies-strip hidden" aria-label="Aliados apoiando neste encontro"></div>
+            </div>
+
+            <!-- Zona Central: Narrativa/Sub-opções OU Mini-Arena Interativa -->
+            <div class="enc-core-box">
+                <!-- Modo Texto / Sub-opções -->
+                <div id="enc-dialog-panel" class="enc-dialog-panel">
+                    <p id="enc-narrative-text" class="enc-narrative-text">
+                        * O calor desce em ondas densas do telhado de fibrocimento. Como você responde?
+                    </p>
+                    <div id="enc-suboptions" class="enc-suboptions hidden"></div>
+                </div>
+
+                <!-- Modo Arena Interativa (Turno Inimigo) -->
+                <div id="enc-arena-panel" class="enc-arena-panel hidden">
+                    <div class="enc-arena-topbar">
+                        <span id="enc-arena-hint" class="enc-arena-hint">Desvie das ondas de calor e toque nas gotas azuis!</span>
+                        <span id="enc-arena-timer" class="enc-arena-timer">7.0s</span>
+                    </div>
+                    <div class="enc-arena-stage-row">
+                        <canvas id="encounter-arena-canvas" width="220" height="160" aria-label="Arena interativa de esquiva"></canvas>
+                        <!-- D-pad compacto para a arena no celular -->
+                        <div id="enc-touch-pad" class="dpad-cluster dpad-arena">
+                            <button type="button" class="dpad-btn dpad-up" data-arena-dir="up" aria-label="Arena cima">▲</button>
+                            <button type="button" class="dpad-btn dpad-left" data-arena-dir="left" aria-label="Arena esquerda">◀</button>
+                            <div class="dpad-center" aria-hidden="true">♥</div>
+                            <button type="button" class="dpad-btn dpad-right" data-arena-dir="right" aria-label="Arena direita">▶</button>
+                            <button type="button" class="dpad-btn dpad-down" data-arena-dir="down" aria-label="Arena baixo">▼</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação Estilo Undertale -->
+            <nav id="enc-action-bar" class="enc-action-bar" aria-label="Ações do encontro">
+                <button type="button" class="enc-act-btn act-investigar" data-action="INVESTIGAR">
+                    <span class="act-icon">🔍</span>
+                    <span class="act-label">INVESTIGAR</span>
+                </button>
+                <button type="button" class="enc-act-btn act-argumentar" data-action="ARGUMENTAR">
+                    <span class="act-icon">🧪</span>
+                    <span class="act-label">ARGUMENTAR</span>
+                </button>
+                <button type="button" class="enc-act-btn act-adaptar" data-action="ADAPTAR">
+                    <span class="act-icon">🔧</span>
+                    <span class="act-label">ADAPTAR</span>
+                </button>
+                <button type="button" class="enc-act-btn act-dialogar" data-action="DIALOGAR">
+                    <span class="act-icon">💬</span>
+                    <span class="act-label">DIALOGAR</span>
+                </button>
+                <button type="button" class="enc-act-btn act-impor" data-action="IMPOR">
+                    <span class="act-icon">⚡</span>
+                    <span class="act-label">CONFRONTAR</span>
+                </button>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         TELA 4: FINAL + DOSSIÊ PEDAGÓGICO IMPRIMÍVEL
+         =================================================================== -->
+    <section id="screen-ending" class="app-screen" aria-label="Tela de desfecho e dossiê pedagógico">
+        <div class="ending-shell">
+            <!-- Cena Final em Canvas -->
+            <div class="ending-hero-card">
+                <div class="ending-canvas-wrap">
+                    <canvas id="ending-scene-canvas" width="480" height="220" aria-label="Cena final em pixel art"></canvas>
+                </div>
+                <div class="ending-headline">
+                    <span id="end-badge" class="pixel-badge badge-emerald">DESFECHO DA JORNADA</span>
+                    <h1 id="end-title" class="end-title">Horizonte TermoPráxis</h1>
+                    <p id="end-narrative" class="end-narrative"></p>
+                    <div id="end-char-epilogue" class="end-char-epilogue"></div>
+                </div>
+            </div>
+
+            <!-- Barra de Ações do Dossiê -->
+            <div class="ending-actions-bar no-print">
+                <button type="button" id="btn-print-dossier" class="pixel-btn btn-primary">🖨️ Imprimir / Salvar Dossiê PDF</button>
+                <button type="button" id="btn-copy-dossier" class="pixel-btn btn-cyan">📋 Copiar Dossiê em Texto</button>
+                <button type="button" id="btn-replay-game" class="pixel-btn btn-amber">↻ Jogar Novamente (Outro Personagem)</button>
+                <a href="index.html" class="pixel-btn btn-ghost">← Voltar ao Portal TermoPráxis</a>
+            </div>
+
+            <!-- Área Oficial do Dossiê Pedagógico Imprimível -->
+            <article id="dossier-print-area" class="dossier-sheet">
+                <header class="dossier-header">
+                    <div>
+                        <span class="dossier-kicker">TERMOPRÁXIS RPG • DOSSIÊ PEDAGÓGICO TFC + 3MP</span>
+                        <h2 class="dossier-main-title">Relatório de Trajetória Científica e Socioambiental</h2>
+                    </div>
+                    <div id="dossier-meta-grid" class="dossier-meta-grid">
+                        <span><strong>Estudante/Equipe:</strong> <em id="dos-student">—</em></span>
+                        <span><strong>Turma:</strong> <em id="dos-class">—</em></span>
+                        <span><strong>Personagem:</strong> <em id="dos-char">—</em></span>
+                        <span><strong>Data:</strong> <em id="dos-date">—</em></span>
+                        <span><strong>Postura Predominante:</strong> <em id="dos-route">—</em></span>
+                        <span><strong>Desfecho:</strong> <em id="dos-ending-name">—</em></span>
+                    </div>
+                </header>
+
+                <!-- Estado Final dos Sistemas Acoplados -->
+                <section class="dossier-section">
+                    <h3>1. Estado Final dos Sistemas Acoplados (Clima, Fisiologia e Governança)</h3>
+                    <div id="dossier-final-metrics" class="dossier-metrics-grid"></div>
+                </section>
+
+                <!-- Travessias Conceituais TFC & Concepções Desconstruídas -->
+                <div class="dossier-two-col">
+                    <section class="dossier-section">
+                        <h3>2. Travessias Conceituais (Flexibilidade Cognitiva)</h3>
+                        <div id="dossier-travessias" class="dossier-list-box"></div>
+                    </section>
+                    <section class="dossier-section">
+                        <h3>3. Concepções Alternativas Superadas</h3>
+                        <div id="dossier-misconceptions" class="dossier-list-box"></div>
+                    </section>
+                </div>
+
+                <!-- Resumo das Decisões por Fase -->
+                <section class="dossier-section">
+                    <h3>4. Linha do Tempo de Decisões, Justificativas e Consequências</h3>
+                    <div id="dossier-decisions" class="dossier-decisions-list"></div>
+                </section>
+
+                <!-- Espaço de Reflexão Autoral do Estudante -->
+                <section class="dossier-section">
+                    <h3>5. Reflexão Crítica do(a) Estudante (Da Ficção ao Território Real)</h3>
+                    <p class="dossier-prompt-note">
+                        Que relação você identifica entre as contradições vividas no jogo e o calor ou as políticas públicas da sua escola e da sua cidade?
+                    </p>
+                    <textarea id="dossier-reflection-input" class="dossier-textarea no-print" rows="4" placeholder="Escreva aqui sua reflexão pessoal antes de imprimir ou copiar o dossiê..."></textarea>
+                    <div id="dossier-reflection-print" class="dossier-reflection-print print-only"></div>
+                </section>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         MODAL A: ENIGMA FÍSICO & PAUSA REFLEXIVA
+         =================================================================== -->
+    <div id="modal-reflection" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="ref-title">
+        <div class="modal-card modal-reflection-card">
+            <header class="modal-head">
+                <div>
+                    <span id="ref-badge" class="pixel-badge badge-cyan">PAUSA REFLEXIVA • ENIGMA FÍSICO</span>
+                    <h2 id="ref-title" class="modal-title">Conectar Fenômeno à Física Térmica</h2>
+                </div>
+                <span id="ref-concept-tag" class="concept-chip">Albedo &amp; Radiação</span>
+            </header>
+
+            <div class="modal-body">
+                <p id="ref-context" class="ref-context"></p>
+                <div id="ref-data-strip" class="ref-data-strip hidden"></div>
+                <p id="ref-prompt" class="ref-prompt"></p>
+
+                <div id="ref-options" class="ref-options-list"></div>
+
+                <!-- Anotação breve opcional para compor o Dossiê -->
+                <div id="ref-note-wrap" class="ref-note-wrap">
+                    <label for="ref-student-note">Em 1 frase, por que você escolheu este argumento? (opcional — vai para seu Dossiê)</label>
+                    <input id="ref-student-note" type="text" maxlength="160" placeholder="Escreva com suas próprias palavras...">
+                </div>
+
+                <!-- Retorno físico imediato após selecionar -->
+                <div id="ref-feedback-box" class="ref-feedback-box hidden">
+                    <strong id="ref-feedback-title">Análise Física</strong>
+                    <p id="ref-feedback-text"></p>
+                </div>
+            </div>
+
+            <footer class="modal-foot">
+                <button type="button" id="btn-ref-cancel" class="pixel-btn btn-ghost hidden">Voltar</button>
+                <button type="button" id="btn-ref-continue" class="pixel-btn btn-primary hidden">Confirmar e Prosseguir →</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL B: DIÁRIO DE CAMPO, TRAVESSIAS TFC, ALIADOS E GLOSSÁRIO FÍSICO
+         =================================================================== -->
+    <div id="modal-journal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="journal-modal-title">
+        <div class="modal-card modal-journal-card">
+            <header class="modal-head">
+                <div>
+                    <span class="pixel-badge badge-emerald">DIÁRIO DE CAMPO TERMOPRÁXIS</span>
+                    <h2 id="journal-modal-title" class="modal-title">Caderno Científico &amp; Rede de Aliados</h2>
+                </div>
+                <button type="button" id="btn-close-journal" class="modal-close-btn" aria-label="Fechar diário">✕</button>
+            </header>
+
+            <div class="journal-tabs" role="tablist">
+                <button type="button" class="jtab-btn active" data-jtab="travessias" role="tab" aria-selected="true">🧭 Travessias</button>
+                <button type="button" class="jtab-btn" data-jtab="allies" role="tab" aria-selected="false">🤝 Aliados</button>
+                <button type="button" class="jtab-btn" data-jtab="glossary" role="tab" aria-selected="false">📘 Glossário Físico</button>
+                <button type="button" class="jtab-btn" data-jtab="log" role="tab" aria-selected="false">📝 Decisões</button>
+                <button type="button" class="jtab-btn" data-jtab="system" role="tab" aria-selected="false">⚙ Sistema</button>
+            </div>
+
+            <div class="modal-body journal-body">
+                <!-- Aba 1: Travessias TFC -->
+                <div id="jtab-travessias" class="jtab-panel active">
+                    <p class="jtab-intro">
+                        Na <strong>Teoria da Flexibilidade Cognitiva (TFC)</strong>, o mesmo conceito unificador reaparece em diferentes escalas (escola, bairro, serra e município). Complete as travessias abaixo:
+                    </p>
+                    <div id="journal-travessias-list" class="journal-grid"></div>
+                </div>
+
+                <!-- Aba 2: Aliados & Relações -->
+                <div id="jtab-allies" class="jtab-panel">
+                    <p class="jtab-intro">
+                        O território lembra como você tratou cada pessoa. Aliados recrutados defendem suas propostas na audiência da Fase 4; pessoas atropeladas por imposição podem se opor a você.
+                    </p>
+                    <div id="journal-allies-list" class="journal-grid"></div>
+                </div>
+
+                <!-- Aba 3: Glossário Físico -->
+                <div id="jtab-glossary" class="jtab-panel">
+                    <div class="glossary-grid">
+                        <div class="glossary-item">
+                            <strong>Temperatura × Calor × Energia Interna</strong>
+                            <p>Temperatura mede a agitação média das partículas (K ou °C). Energia interna (U) é o total microscópico. Calor (Q) não fica "guardado": é energia térmica em trânsito por diferença de temperatura.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <strong>Condução e Lei de Fourier (Φ = k · A · ΔT / L)</strong>
+                            <p>Metal e madeira na mesma sala têm a mesma temperatura. O metal parece mais frio porque tem maior condutividade térmica (k) e retira calor da mão mais depressa.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <strong>Albedo (α) e Ilhas de Calor</strong>
+                            <p>Fração da radiação solar refletida (0 a 1). Neve (~0,85) e telhado branco (~0,75) refletem muito; asfalto escuro (~0,08) absorve ~92%, elevando a temperatura urbana.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <strong>Calor Latente (Q = m · Lᵥ) e Bulbo Úmido</strong>
+                            <p>O suor só resfria o corpo quando evapora (Lᵥ ≈ 2.400 J/g). Em ar quente e saturado de umidade (alto bulbo úmido), a evaporação trava e há risco de hipertermia. Florestas usam calor latente na evapotranspiração (rios voadores).</p>
+                        </div>
+                        <div class="glossary-item">
+                            <strong>Stefan-Boltzmann (P = ε · σ · A · T⁴) &amp; Efeito Estufa</strong>
+                            <p>Sem GEE, a média da Terra seria −18 °C (255 K). Com efeito estufa natural (ε ≈ 0,78), chega a +15 °C (288 K). O vidro de um carro barra convecção; na atmosfera, CO₂, CH₄ e H₂O absorvem e reemitem infravermelho (não tem relação com buraco na camada de ozônio).</p>
+                        </div>
+                        <div class="glossary-item">
+                            <strong>Tempo × Clima | Mitigação × Adaptação</strong>
+                            <p>Tempo é o estado momentâneo da atmosfera; clima exige séries históricas (décadas). Mitigação reduz emissões/causas (energia limpa, reflorestamento); adaptação reduz danos imediatos (abrigos frescos, hidratação).</p>
+                        </div>
+                        <div class="glossary-item">
+                            <strong>Efeito Joule (P = R · i²) e 2ª Lei da Termodinâmica</strong>
+                            <p>Redes elétricas sobrecarregadas dissipam calor nos cabos por Efeito Joule. Usinas termelétricas fósseis desperdiçam grande parte da energia queimada como calor residual (limite de Carnot).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aba 4: Histórico de Decisões -->
+                <div id="jtab-log" class="jtab-panel">
+                    <div id="journal-log-list" class="journal-log-list">
+                        <p class="empty-msg">Nenhuma decisão crítica registrada ainda.</p>
+                    </div>
+                </div>
+
+                <!-- Aba 5: Sistema / Salvar / Reiniciar -->
+                <div id="jtab-system" class="jtab-panel">
+                    <div class="system-actions-stack">
+                        <button type="button" id="btn-sys-save" class="pixel-btn btn-primary">💾 Salvar Progresso Agora</button>
+                        <button type="button" id="btn-sys-title" class="pixel-btn btn-cyan">🏠 Voltar à Tela Inicial (Mantém Save)</button>
+                        <button type="button" id="btn-sys-reset" class="pixel-btn btn-danger">🗑️ Apagar Save e Recomeçar do Zero</button>
+                        <a href="index.html" class="pixel-btn btn-ghost">← Voltar ao Portal TermoPráxis</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         SCRIPTS CLÁSSICOS NA ORDEM EXATA DO CONTRATO (SEM ES MODULES)
+         =================================================================== -->
+    <script src="rpg-sprites.js"></script>
+    <script src="rpg-maps.js"></script>
+    <script src="rpg-story-1.js"></script>
+    <script src="rpg-story-2.js"></script>
+    <script src="rpg-engine.js"></script>
+</body>
+</html>
