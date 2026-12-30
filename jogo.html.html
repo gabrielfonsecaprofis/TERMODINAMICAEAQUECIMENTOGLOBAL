@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0d1b12">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dois Sistemas">
+    <title>Dois Sistemas: O Desafio da Estabilidade — Prof. Gabriel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-forest-dark: #0a140e;
+            --bg-forest-mid: #112218;
+            --border-olive: rgba(122, 162, 132, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at 72% 32%, rgba(34, 70, 46, 0.45) 0%, transparent 56%),
+                radial-gradient(circle at 18% 76%, rgba(20, 48, 31, 0.50) 0%, transparent 52%),
+                linear-gradient(135deg, #09130d 0%, #112218 48%, #08100b 100%);
+            color: #e5efe8;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Moldura das barras de status fiéis ao layout aprovado */
+        .hud-bar-shell {
+            background: rgba(22, 33, 26, 0.95);
+            border: 1.5px solid rgba(126, 152, 132, 0.52);
+            border-radius: 9px;
+            padding: 3px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+        }
+
+        .bar-fill-transition {
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Gradientes fiéis à imagem de referência */
+        .grad-budget {
+            background: linear-gradient(90deg, #10b981 0%, #4ade80 55%, #a3e635 100%);
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+        }
+
+        .grad-climate-blue {
+            background: linear-gradient(90deg, #1d4ed8 0%, #0284c7 50%, #38bdf8 100%);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.42);
+        }
+
+        .grad-spectrum {
+            background: linear-gradient(90deg, #2563eb 0%, #06b6d4 24%, #22c55e 48%, #eab308 74%, #ef4444 100%);
+        }
+
+        .grad-physiology {
+            background: linear-gradient(90deg, #dc2626 0%, #ea580c 28%, #eab308 58%, #22c55e 100%);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.32);
+        }
+
+        /* Terminal do Professor Gabriel no canto inferior esquerdo */
+        .terminal-box {
+            background: linear-gradient(180deg, rgba(17, 29, 21, 0.96) 0%, rgba(11, 20, 14, 0.98) 100%);
+            border: 1.5px solid rgba(124, 156, 128, 0.58);
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(74, 222, 128, 0.05);
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            .terminal-box::after {
+                content: "";
+                position: absolute;
+                right: -13px;
+                top: 28px;
+                border-width: 9px 0 9px 13px;
+                border-style: solid;
+                border-color: transparent transparent transparent rgba(124, 156, 128, 0.65);
+            }
+        }
+
+        /* Botões de decisão com radio button circular à direita */
+        .decision-option-btn {
+            background: linear-gradient(90deg, rgba(24, 38, 29, 0.95) 0%, rgba(17, 28, 21, 0.97) 100%);
+            border: 1.5px solid rgba(134, 165, 140, 0.52);
+            border-radius: 8px;
+            transition: all 0.18s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+        }
+
+        .decision-option-btn:hover {
+            border-color: rgba(167, 243, 208, 0.95);
+            background: linear-gradient(90deg, rgba(32, 54, 40, 0.98) 0%, rgba(22, 38, 28, 0.99) 100%);
+            transform: translateX(3px);
+        }
+
+        .decision-option-btn:active {
+            transform: scale(0.99);
+        }
+
+        .radio-ring {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #64748b 0%, #1e293b 65%, #0f172a 100%);
+            border: 2px solid rgba(148, 163, 184, 0.75);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.85), 0 0 6px rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .decision-option-btn:hover .radio-ring {
+            border-color: #4ade80;
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
+        }
+
+        .radio-inner {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .decision-option-btn:hover .radio-inner {
+            background: #4ade80;
+            transform: scale(1.25);
+        }
+
+        @keyframes subtleKenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+
+        .photo-kenburns {
+            animation: subtleKenBurns 15s ease-out forwards;
+        }
+
+        @keyframes emergencyFramePulse {
+            0%, 100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(239, 68, 68, 0.55); }
+            50% { box-shadow: 0 14px 42px rgba(239, 68, 68, 0.35), 0 0 0 3px rgba(239, 68, 68, 0.95); }
+        }
+
+        .emergency-photo-frame {
+            animation: emergencyFramePulse 1.3s infinite;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #07100b; }
+        ::-webkit-scrollbar-thumb { background: #2d4a36; border-radius: 9999px; }
+    </style>
+</head>
+<body class="flex flex-col justify-between p-2.5 sm:p-4 lg:px-7 lg:py-3.5 select-none">
+
+    <!-- Input oculto para permitir carregar a foto real 11734.jpg do dispositivo -->
+    <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+
+    <!-- =================================================================== -->
+    <!-- BARRA SUPERIOR COMPACTA: DIFICULDADE (FÁCIL | MÉDIO | DIFÍCIL) + PWA -->
+    <!-- =================================================================== -->
+    <header class="w-full max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 mb-2 z-20">
+        
+        <!-- Esquerda: Botões de Reiniciar e Guia de Equações -->
+        <div class="flex items-center gap-1.5">
+            <button onclick="resetSimulation()" class="px-2.5 py-1 rounded-md bg-[#13251a] hover:bg-[#1b3324] border border-[#4a6b53]/70 text-xs font-mono-tech text-slate-200 hover:text-white transition shadow" title="Sortear nova partida aleatória">
+                ↻ REINICIAR
+            </button>
+            <button onclick="openEpistemologyModal()" class="px-2.5 py-1 rounded-md bg-[#13251a] hover:bg-[#1b3324] border border-[#4a6b53]/70 text-xs font-mono-tech text-cyan-300 transition shadow flex items-center gap-1">
+                📘 GUIA / EQUAÇÕES
+            </button>
+        </div>
+
+        <!-- Centro: Seletor de Dificuldade Idêntico à Imagem de Referência -->
+        <div class="mx-auto flex items-center bg-[#122117]/95 border border-[#5a7860]/80 rounded-lg px-3.5 py-1 shadow-lg">
+            <span class="text-xs sm:text-sm font-bold tracking-wider text-slate-200 mr-2.5">DIFICULDADE:</span>
+            <button id="diff-btn-easy" onclick="setDifficulty('easy')" class="px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide transition">
+                FÁCIL
+            </button>
+            <span class="text-slate-500 mx-1.5 font-light">|</span>
+            <button id="diff-btn-med" onclick="setDifficulty('med')" class="px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide transition">
+                MÉDIO
+            </button>
+            <span class="text-slate-500 mx-1.5 font-light">|</span>
+            <button id="diff-btn-hard" onclick="setDifficulty('hard')" class="px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide transition">
+                DIFÍCIL
+            </button>
+        </div>
+
+        <!-- Direita: Botão PWA/APK idêntico ao canto superior direito da imagem -->
+        <div class="flex items-center gap-2">
+            <button onclick="openShareModal()" class="px-4 py-1.5 rounded-lg bg-[#172a1e] hover:bg-[#203a29] border border-[#6c8c73]/85 text-slate-100 font-bold text-xs sm:text-sm tracking-wide shadow-lg transition">
+                PWA/APK
+            </button>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- PAINEL PRINCIPAL UNIFICADO EM 2 COLUNAS (IDÊNTICO À REFERÊNCIA)     -->
+    <!-- =================================================================== -->
+    <main class="w-full max-w-[1440px] mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center my-auto">
+
+        <!-- =============================================================== -->
+        <!-- COLUNA ESQUERDA (5 COLUNAS): 3 BLOCOS DE BARRAS + TERMINAL      -->
+        <!-- =============================================================== -->
+        <section class="lg:col-span-5 flex flex-col justify-between space-y-5">
+
+            <!-- 1. $ GASTO E POPULARIDADE -->
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 flex justify-center flex-shrink-0 pt-0.5">
+                    <span class="text-4xl font-extrabold text-slate-300/90 leading-none select-none">$</span>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-baseline justify-between mb-1.5">
+                        <h2 class="text-base sm:text-lg font-medium text-slate-100 tracking-tight">Gasto e Popularidade</h2>
+                        <span id="tax-mini-label" class="text-[11px] font-mono-tech text-emerald-300/85">Receita: +R$ 22B/ciclo</span>
+                    </div>
+
+                    <div class="hud-bar-shell h-9 relative flex items-center overflow-hidden">
+                        <div id="bar-budget" class="grad-budget h-full rounded-[6px] bar-fill-transition flex items-center px-3" style="width: 65%;"></div>
+                        <span id="val-budget" class="absolute left-3.5 text-sm sm:text-base font-bold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] tracking-tight">
+                            R$ 120,0 Bi
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-1.5 px-0.5">
+                        <span class="text-xs sm:text-sm text-slate-400">Aprovação</span>
+                        <span id="val-popularity" class="text-sm sm:text-base font-bold text-[#4ade80]">65%</span>
+                    </div>
+
+                    <!-- Barra fina de aprovação e indicador de dividendo de energia limpa -->
+                    <div class="w-full h-1.5 bg-[#142219] rounded-full overflow-hidden mt-1 border border-[#2c4433]">
+                        <div id="bar-popularity-thin" class="h-full bg-[#4ade80] bar-fill-transition" style="width: 65%;"></div>
+                    </div>
+
+                    <!-- Controles discretos de Gabinete e Dividendo de Energia Limpa -->
+                    <div class="mt-2 pt-2 border-t border-[#2c4433]/80 flex flex-col gap-1.5 text-[10px] font-mono-tech">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <div class="flex items-center gap-1">
+                                <span class="text-slate-300 font-bold">Tributos:</span>
+                                <button id="tax-low" onclick="setTaxPolicy('low')" class="px-1.5 py-0.5 rounded bg-[#112016] border border-slate-700 text-slate-400 hover:text-white transition" title="Tributo Baixo: +R$ 8B/ciclo | +5% Aprovação | +5 ppm GEE (estímulo ao consumo fóssil)">Baixo</button>
+                                <button id="tax-med" onclick="setTaxPolicy('med')" class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500 text-emerald-300 font-bold transition" title="Tributo Médio: +R$ 14B/ciclo | Neutro em Aprovação | +1 ppm GEE">Médio</button>
+                                <button id="tax-high" onclick="setTaxPolicy('high')" class="px-1.5 py-0.5 rounded bg-[#112016] border border-slate-700 text-slate-400 hover:text-white transition" title="Tributo Alto: +R$ 24B/ciclo | -6% Aprovação | -5 ppm GEE (desestímulo ao carbono)">Alto</button>
+                            </div>
+                            <span id="clean-tech-badge" class="px-1.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 font-bold" title="Cada tecnologia limpa adotada ou P&D gera dividendo permanente por ciclo em eficiência energética e economia no SUS!">
+                                Dividendo Limpo: +R$ 0,0 Bi/ciclo
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between gap-1 pt-0.5">
+                            <span class="text-slate-400">Ações (1/ciclo):</span>
+                            <div class="flex items-center gap-1">
+                                <button id="dec-tax" onclick="enactDecree('carbon_tax')" class="px-2 py-0.5 rounded bg-[#15281c] hover:bg-amber-900/70 border border-amber-500/60 text-amber-200 font-semibold transition" title="Taxar Combustível Fóssil: +R$ 22B imediatos | -8 ppm GEE | -9% Aprovação">
+                                    🛢️Taxar Fóssil (+R$22B)
+                                </button>
+                                <button id="dec-sub" onclick="enactDecree('subsidy')" class="px-2 py-0.5 rounded bg-[#15281c] hover:bg-emerald-900/70 border border-emerald-500/60 text-emerald-200 font-semibold transition" title="Investir em Subsídio Hídrico/Térmico: -R$ 16B imediatos | +11% Aprovação | +8% Reserva Hídrica">
+                                    💧Investir Social (-R$16B)
+                                </button>
+                                <button id="dec-bio" onclick="enactDecree('green_aid')" class="px-2 py-0.5 rounded bg-[#15281c] hover:bg-cyan-900/70 border border-cyan-500/60 text-cyan-200 font-semibold transition" title="Emitir Títulos Verdes / P&D: -R$ 18B imediatos | +R$ 5,0B/ciclo permanentes | -4% Aprovação inicial">
+                                    ⚡Investir P&amp;D (-R$18B)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 🌍 CLIMA PLANETÁRIO -->
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 flex justify-center flex-shrink-0 pt-1">
+                    <svg class="w-9 h-9 text-slate-300/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-baseline justify-between mb-1.5">
+                        <h2 class="text-base sm:text-lg font-medium text-slate-100 tracking-tight">Clima Planetário</h2>
+                        <span id="val-co2-top" class="text-xs sm:text-sm text-slate-300">GEE: 415 ppm</span>
+                    </div>
+
+                    <div class="hud-bar-shell h-9 relative flex items-center justify-between overflow-hidden">
+                        <div id="bar-tempGlobal" class="grad-climate-blue h-full rounded-[6px] bar-fill-transition flex items-center" style="width: 34%;"></div>
+                        <span id="val-tempGlobal" class="absolute left-3.5 text-sm sm:text-base font-bold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
+                            15.0°C
+                        </span>
+                        <span id="val-co2-inside" class="absolute right-3 text-xs sm:text-sm text-slate-300 font-medium">
+                            GEE: 415 ppm
+                        </span>
+                    </div>
+
+                    <!-- Barra fina de espectro com cursor deslizante e triângulos coloridos -->
+                    <div class="mt-2.5 relative">
+                        <div class="w-full h-2 rounded-full grad-spectrum relative shadow-inner">
+                            <div id="slider-thumb-climate" class="w-2.5 h-4 bg-slate-200 border border-slate-900 rounded-sm shadow-md absolute -top-1 bar-fill-transition" style="left: 38%;"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] mt-1 px-1">
+                            <span class="text-sky-400 font-bold">▲ <span class="text-[10px] text-slate-400 font-normal">13.8°C</span></span>
+                            <span id="val-albedo-sub" class="text-[11px] font-mono-tech text-slate-300">Albedo (α): 0.30</span>
+                            <span class="text-yellow-400 font-bold">▲ <span class="text-[10px] text-slate-400 font-normal">15.8°C</span></span>
+                            <span class="text-rose-500 font-bold">▲ <span class="text-[10px] text-slate-400 font-normal">16.5°C</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 🧍 FISIOLOGIA HUMANA -->
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 flex justify-center flex-shrink-0 pt-1">
+                    <svg class="w-9 h-9 text-slate-300/90" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2a2.5 2.5 0 110 5 2.5 2.5 0 010-5zm4.5 6h-9A1.5 1.5 0 006 9.5v5a1 1 0 002 0V10h1v11a1 1 0 002 0v-6h2v6a1 1 0 002 0V10h1v4.5a1 1 0 002 0v-5A1.5 1.5 0 0016.5 8z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-baseline justify-between mb-1.5">
+                        <h2 class="text-base sm:text-lg font-medium text-slate-100 tracking-tight">Fisiologia Humana</h2>
+                        <span id="val-reserve-top" class="text-xs sm:text-sm text-slate-300">Reserva: 85%</span>
+                    </div>
+
+                    <div class="hud-bar-shell h-9 relative flex items-center overflow-hidden">
+                        <div id="bar-tempBody" class="grad-physiology h-full rounded-[6px] bar-fill-transition flex items-center" style="width: 85%;"></div>
+                        <span id="val-tempBody" class="absolute left-3.5 text-sm sm:text-base font-bold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
+                            36.8°C
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-1.5 px-0.5">
+                        <span class="text-xs sm:text-sm text-slate-400">Hidratação e Metabolismo <span id="val-diss-inline" class="text-[11px] font-mono-tech text-cyan-300/80 ml-1">(Sudorese: 76%)</span></span>
+                        <span id="val-reserve-bottom" class="text-sm sm:text-base font-bold text-[#4ade80]">85%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. TERMINAL DE DIÁLOGO DO PROFESSOR GABRIEL -->
+            <div class="terminal-box p-3 sm:p-3.5 mt-1">
+                <div class="flex items-center justify-between border-b border-[#4a6b53]/40 pb-1.5 mb-2">
+                    <span id="freire-moment-badge" class="text-[10px] font-mono-tech uppercase tracking-wider text-emerald-400/90 font-semibold">
+                        1º MOMENTO: PROBLEMATIZAÇÃO INICIAL
+                    </span>
+                    <div class="flex items-center gap-1.5 text-[10px] font-mono-tech text-slate-400 leading-none">
+                        <span class="px-1 border border-slate-600/70 rounded-sm">-</span>
+                        <span class="px-1 border border-slate-600/70 rounded-sm">■</span>
+                        <span class="px-1 border border-slate-600/70 rounded-sm">×</span>
+                    </div>
+                </div>
+
+                <div id="prof-terminal-text" class="text-xs sm:text-[13.5px] text-slate-200 leading-relaxed font-normal max-h-28 overflow-y-auto pr-1">
+                    <span class="text-[#4ade80] font-bold">Professor Gabriel:</span> A termodinâmica e a sociedade colidem aqui. Analisem com calma os impactos físicos e sociais e tomem sua decisão...
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- COLUNA DIREITA (7 COLUNAS): TÍTULO, FOTO HD REALISTA E OPÇÕES   -->
+        <!-- =============================================================== -->
+        <section class="lg:col-span-7 flex flex-col justify-between">
+
+            <!-- TÍTULO E SUBTÍTULO COMPLETO DO CICLO (SEM CORTE DE LINHA / SEM RETICÊNCIAS) -->
+            <div class="text-center mb-2.5 px-2">
+                <h1 id="cycle-header-title" class="text-xl sm:text-2xl lg:text-[25px] font-bold tracking-wide text-white uppercase drop-shadow">
+                    CICLO 1 DE 10 - PROBLEMATIZAÇÃO INICIAL
+                </h1>
+                <p id="cycle-subtitle-desc" class="text-xs sm:text-sm lg:text-[14.5px] text-slate-200 mt-1.5 max-w-3xl mx-auto leading-relaxed whitespace-normal break-words overflow-visible">
+                    Carregando cenário termodinâmico...
+                </p>
+            </div>
+
+            <!-- MOLDURA FOTORREALISTA (DUPLA CAMADA: CANVAS FOTORREALISTA HD IMEDIATO + FOTO CDN) -->
+            <div id="photo-frame-container" class="relative w-full aspect-[16/9] max-h-[290px] sm:max-h-[320px] mx-auto rounded-xl overflow-hidden border border-[#5c7a64]/65 shadow-[0_14px_38px_rgba(0,0,0,0.85)] bg-[#09120c] mb-3.5">
+                
+                <!-- Camada 1 (Base Instantânea): Sintetizador Fotográfico HD em Canvas (NUNCA falha mesmo offline!) -->
+                <canvas id="photoreal-scene-canvas" width="960" height="540" class="w-full h-full object-cover block"></canvas>
+
+                <!-- Camada 2 (Foto Documental Real CDN com no-referrer): Aparece suavemente por cima quando carregada -->
+                <img id="scenario-main-photo" src="" alt="Fotografia do Cenário" referrerpolicy="no-referrer" crossorigin="anonymous" class="absolute inset-0 w-full h-full object-cover photo-kenburns opacity-0 transition-opacity duration-500" onload="this.style.opacity='1'" onerror="this.style.opacity='0'"/>
+
+                <!-- Gradiente cinematográfico suave no rodapé da foto -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+
+                <!-- Legenda documental dentro da foto -->
+                <div class="absolute bottom-2.5 left-3.5 right-3.5 flex items-end justify-between gap-2 pointer-events-none">
+                    <div>
+                        <span id="photo-badge-tag" class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-black/75 text-emerald-300 border border-emerald-600/50">
+                            Ciclo 1 de 10 • Estruturas Dissipativas
+                        </span>
+                        <h3 id="photo-overlay-title" class="text-sm sm:text-base font-bold text-white drop-shadow-md mt-1">
+                            Balanço Radiativo e Termorregulação
+                        </h3>
+                    </div>
+                    <span id="coupling-alert-pill" class="hidden text-[10px] font-mono-tech px-2 py-0.5 rounded bg-rose-950/90 text-rose-200 border border-rose-500 animate-pulse">
+                        ⚠️ Acoplamento Clima-Corpo Ativo
+                    </span>
+                </div>
+            </div>
+
+            <!-- RODAPÉ DIREITO: AVATAR FOTORREALISTA + CRONÔMETRO VERMELHO + OPÇÕES COM RADIO BUTTON -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center">
+
+                <!-- Avatar Circular FOTORREALISTA + Botão de Upload da Foto 11734.jpg -->
+                <div class="sm:col-span-3 flex flex-col items-center justify-center relative">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 lg:w-[132px] lg:h-[132px] rounded-full border-[3px] border-slate-200/90 shadow-[0_0_28px_rgba(0,0,0,0.9)] overflow-hidden bg-[#1e3a8a] relative group cursor-pointer" onclick="document.getElementById('avatar-file-input').click()" title="Clique para selecionar a sua foto 11734.jpg do dispositivo">
+                        
+                        <!-- Camada Base em Canvas: Retrato Fotográfico Realista (caso offline) -->
+                        <canvas id="avatar-photoreal-canvas" width="260" height="260" class="w-full h-full object-cover block"></canvas>
+
+                        <!-- Camada Fotográfica Real -->
+                        <img id="prof-avatar-img" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400" referrerpolicy="no-referrer" crossorigin="anonymous" alt="Professor Gabriel" class="absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-300" onload="this.style.opacity='1'" onerror="this.style.opacity='0'"/>
+
+                        <div class="absolute inset-x-0 bottom-0 bg-black/80 text-[9px] font-mono-tech text-center py-1 text-emerald-300 opacity-0 group-hover:opacity-100 transition">
+                            📷 Trocar Foto
+                        </div>
+                    </div>
+
+                    <button onclick="document.getElementById('avatar-file-input').click()" class="mt-1.5 px-2 py-0.5 rounded bg-[#14281c] hover:bg-emerald-900/80 border border-emerald-500/50 text-[10px] font-mono-tech text-emerald-300 transition shadow">
+                        📷 Trocar Foto (11734.jpg)
+                    </button>
+                </div>
+
+                <!-- Cronômetro Grande Vermelho ("RESTAR 90s" ou "30s") + Linha Vertical Vermelha -->
+                <div class="sm:col-span-2 flex items-center justify-center sm:justify-between px-1">
+                    <div class="text-center mx-auto">
+                        <span class="text-xs sm:text-sm font-bold tracking-widest text-slate-200 uppercase block">RESTAR</span>
+                        <span id="timer-giant-text" class="text-4xl sm:text-5xl font-extrabold text-[#ef4444] tracking-tighter drop-shadow-[0_0_12px_rgba(239,68,68,0.45)]">
+                            90s
+                        </span>
+                        <span id="timer-mmss-sub" class="text-[10px] font-mono-tech text-slate-400 block -mt-0.5">01:30</span>
+                        <button onclick="togglePause()" id="inline-pause-btn" class="mt-1 px-2 py-0.5 rounded bg-[#14281c] hover:bg-[#1e3b29] border border-[#4a6b53]/70 text-[10px] font-mono-tech text-emerald-300 block mx-auto transition shadow" title="Pausar ou retomar o cronômetro">
+                            ⏸ Pausar
+                        </button>
+                    </div>
+                    <div class="hidden sm:block w-[2px] h-28 bg-[#ef4444]/85 rounded-full shadow-[0_0_10px_rgba(239,68,68,0.8)]"></div>
+                </div>
+
+                <!-- Lista de Botões de Decisão à direita da linha vermelha + Assinatura -->
+                <div class="sm:col-span-7 flex flex-col justify-between">
+                    <div id="choices-container" class="space-y-2">
+                        <!-- Botões gerados imediatamente ao iniciar -->
+                    </div>
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400/90 font-normal px-1">
+                        <span>Mediador: <strong class="text-slate-200">Prof. Gabriel</strong> • Estudante: <strong id="hud-student-name" class="text-emerald-300">Não identificado</strong></span>
+                        <span id="cycle-counter-footer" class="font-mono-tech text-[11px] text-emerald-400/85">Ciclo 1 / 10</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODAL DE FIM DE JOGO (DOSSIÊ COMPLETO DECISÃO POR DECISÃO)          -->
+    <!-- =================================================================== -->
+    <div id="modal-end" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-[#0e1c14] border border-[#4a6b53] rounded-3xl max-w-5xl w-full p-5 sm:p-7 shadow-2xl my-auto max-h-[94vh] flex flex-col">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#294231] pb-4 mb-4 flex-shrink-0">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="end-badge" class="text-xs font-mono-tech uppercase px-3 py-1 rounded-full">Diagnóstico Sistêmico Final</span>
+                        <span id="end-student-badge" class="text-xs font-mono-tech px-3 py-1 rounded-full bg-[#14281c] text-emerald-300 border border-emerald-500/50 font-bold">
+                            👤 Estudante: —
+                        </span>
+                    </div>
+                    <h2 id="end-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mt-2">Relatório de Estabilidade</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right font-mono-tech">
+                        <span class="text-xs text-slate-400 block">Índice de Resiliência</span>
+                        <span id="end-score" class="text-2xl font-bold text-emerald-400">94 / 100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-y-auto pr-1 space-y-4 flex-1">
+                <div id="end-prof-analysis" class="bg-[#08110c] border border-[#2d4734] rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2.5"></div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono-tech text-xs">
+                    <div class="bg-[#08110c] p-3 rounded-xl border border-[#2d4734]">
+                        <span class="text-slate-400 block text-[10px]">ORÇAMENTO &amp; APROVAÇÃO</span>
+                        <strong id="end-val-bud" class="text-sm text-emerald-300">R$ 120.0 Bi | 65%</strong>
+                    </div>
+                    <div class="bg-[#08110c] p-3 rounded-xl border border-[#2d4734]">
+                        <span class="text-slate-400 block text-[10px]">CLIMA (T.GLOBAL / GEE / α)</span>
+                        <strong id="end-val-clim" class="text-sm text-cyan-300">15.0°C | 415 ppm | 0.30</strong>
+                    </div>
+                    <div class="bg-[#08110c] p-3 rounded-xl border border-[#2d4734]">
+                        <span class="text-slate-400 block text-[10px]">HOMEOSTASE (CORPO / ÁGUA)</span>
+                        <strong id="end-val-phys" class="text-sm text-amber-300">36.8°C | 85%</strong>
+                    </div>
+                    <div class="bg-[#08110c] p-3 rounded-xl border border-[#2d4734]">
+                        <span class="text-slate-400 block text-[10px]">TECNOLOGIAS LIMPAS ADOTADAS</span>
+                        <strong id="end-val-clean" class="text-sm text-emerald-400">0 (+R$ 0,0B/ciclo)</strong>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h4 class="text-xs sm:text-sm font-mono-tech uppercase tracking-wider text-emerald-300 font-bold">
+                            📋 Dossiê de Governança: Explicação de Cada Decisão nos 4 Setores
+                        </h4>
+                        <span class="text-[11px] text-slate-400">Análise individualizada de todas as escolhas da partida</span>
+                    </div>
+                    <div id="end-history" class="space-y-3 text-xs text-slate-200"></div>
+                </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-[#294231] flex flex-col sm:flex-row gap-3 flex-shrink-0">
+                <button onclick="window.print()" class="sm:w-1/3 py-3 px-4 rounded-xl bg-[#162b1e] hover:bg-[#1f3d2b] border border-emerald-500/50 text-emerald-200 font-bold text-xs sm:text-sm transition">
+                    🖨️ Imprimir / Salvar Relatório PDF
+                </button>
+                <button onclick="resetSimulation()" class="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base shadow-lg transition">
+                    ↻ Sortear Novas Questões e Jogar Novamente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL DE FÍSICA & PAULO FREIRE (EQUAÇÕES FORMATADAS SEM LATEX BRUTO)-->
+    <!-- =================================================================== -->
+    <div id="modal-epistemology" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#0e1c14] border border-[#4a6b53] rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#294231] pb-3">
+                <h3 class="text-lg font-bold text-emerald-300 font-mono-tech">📘 Guia de Física Termodinâmica &amp; Momentos Pedagógicos</h3>
+                <button onclick="closeEpistemologyModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-200 space-y-3 leading-relaxed">
+                <p><strong>Estruturas Dissipativas (Ilya Prigogine):</strong> Tanto o Planeta Terra quanto o Corpo Humano são sistemas termodinâmicos abertos que se mantêm vivos e organizados exportando calor e entropia para o meio externo (<span class="font-mono-tech text-emerald-300">ΔU = Q − W</span>).</p>
+                <p><strong>1º Momento — Problematização Inicial (Ciclos 1 a 3):</strong> Situações reais vividas pelos estudantes no cotidiano: calor nas salas de aula, fumaça de queimadas, celular e cabos esquentando por Dissipação por Efeito Joule (<span class="font-mono-tech text-cyan-300">P = R · i²</span>) e falta de sombra nos pontos de ônibus.</p>
+                <p><strong>2º Momento — Organização do Conhecimento (Ciclos 4 a 7):</strong> Aprofundamento das leis físicas: Albedo Planetário (<span class="font-mono-tech text-emerald-300">α</span>), Efeito Estufa e Lei de Stefan-Boltzmann (<span class="font-mono-tech text-amber-300">P = ε · σ · A · T⁴</span>), Calor Latente de Vaporização do Suor (<span class="font-mono-tech text-cyan-300">Q = m · Lᵥ</span>), Calor Sensível (<span class="font-mono-tech text-cyan-300">Q = m · c · ΔT</span>), Temperatura de Bulbo Úmido e Lei de Henry nos oceanos.</p>
+                <p><strong>3º Momento — Aplicação do Conhecimento (Ciclos 8 a 10):</strong> Tomada de decisão socioambiental e econômica sobre matriz energética limpa, Cidades-Esponja, Reforma Tributária Verde e tecnologias de descarbonização.</p>
+            </div>
+            <div class="text-right pt-2">
+                <button onclick="closeEpistemologyModal()" class="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs">Voltar ao Jogo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL PWA / APK / QR CODE E COMPARTILHAMENTO                        -->
+    <!-- =================================================================== -->
+    <div id="modal-share" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#0e1c14] border border-[#4a6b53] rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-[#294231] pb-3">
+                <h3 class="text-base sm:text-lg font-bold text-emerald-300 font-mono-tech">📲 Compartilhar Jogo (QR Code, Link, HTML &amp; PWA/APK)</h3>
+                <button onclick="closeShareModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div id="qrcode-box" class="bg-white p-3 rounded-xl shadow-md flex-shrink-0"></div>
+                <div class="flex-1 space-y-2.5 w-full text-xs">
+                    <label class="block text-slate-300 font-semibold">Link da Partida para QR Code:</label>
+                    <div class="flex gap-1.5">
+                        <input id="share-url-input" type="text" oninput="updateQRCodeFromInput()" class="w-full px-2.5 py-1.5 rounded bg-[#08110c] border border-[#3a5a42] text-slate-100 font-mono-tech text-xs" placeholder="https://...">
+                        <button onclick="copyShareInput('share-url-input', 'copy-fb-1')" class="px-3 py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-bold">Copiar</button>
+                    </div>
+                    <span id="copy-fb-1" class="hidden text-[11px] text-emerald-400 block">✓ Link copiado!</span>
+
+                    <div class="flex gap-1.5 pt-1">
+                        <input id="short-url-output" type="text" readonly class="w-full px-2.5 py-1.5 rounded bg-[#08110c] border border-[#3a5a42] text-amber-300 font-mono-tech text-xs" placeholder="Link curto...">
+                        <button id="btn-shorten" onclick="generateShortLink()" class="px-3 py-1.5 rounded bg-amber-700 hover:bg-amber-600 text-white font-bold whitespace-nowrap">⚡ Gerar Link Curto</button>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+                <button onclick="openProjectorMode()" class="py-2 px-3 rounded-lg bg-[#162b1e] hover:bg-[#1f3d2b] border border-emerald-500/50 text-emerald-200 font-bold text-xs">📽️ Modo Projetor</button>
+                <button onclick="downloadSingleFileHTML()" class="py-2 px-3 rounded-lg bg-[#162b1e] hover:bg-[#1f3d2b] border border-cyan-500/50 text-cyan-200 font-bold text-xs">💾 Baixar HTML Único</button>
+                <button onclick="triggerPWAInstall()" class="py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs">📱 Instalar App (PWA)</button>
+            </div>
+            <p id="pwa-install-feedback" class="hidden text-xs text-amber-300 bg-[#08110c] p-2.5 rounded-lg border border-amber-500/40"></p>
+        </div>
+    </div>
+
+    <!-- MODAL PROJETOR EM SALA DE AULA -->
+    <div id="modal-projector" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 text-center">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-400 mb-2">DOIS SISTEMAS: O DESAFIO DA ESTABILIDADE</h2>
+        <p class="text-slate-300 text-sm sm:text-lg mb-5">Aponte a câmera do celular para acessar o simulador termodinâmico:</p>
+        <div id="qrcode-projector-box" class="bg-white p-5 rounded-2xl shadow-2xl mb-4"></div>
+        <p id="projector-url-display" class="font-mono-tech text-lg sm:text-2xl text-amber-300 font-bold mb-6"></p>
+        <button onclick="closeProjectorMode()" class="px-6 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-sm">Fechar Modo Projetor</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TELA INICIAL DE APRESENTAÇÃO DE REGRAS E SISTEMAS (ANTES DE JOGAR)  -->
+    <!-- =================================================================== -->
+    <div id="modal-start-screen" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-[#0d1a12] border-2 border-[#4a6b53] rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-[0_0_50px_rgba(0,0,0,0.95)] my-auto max-h-[95vh] flex flex-col justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#294231] pb-3.5 mb-4">
+                <div>
+                    <span class="text-[11px] font-mono-tech uppercase px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/50">
+                        Simulador Educativo de Física &amp; Governança Socioambiental
+                    </span>
+                    <h1 class="text-xl sm:text-3xl font-extrabold text-white mt-1.5 tracking-tight">
+                        DOIS SISTEMAS: O DESAFIO DA ESTABILIDADE
+                    </h1>
+                </div>
+                <div class="text-left sm:text-right font-mono-tech text-xs text-slate-300">
+                    <span class="block text-emerald-400 font-bold">Prof. Mediador: Gabriel</span>
+                    <span class="text-[11px] text-slate-400">10 Ciclos • Termodinâmica Aplicada</span>
+                </div>
+            </div>
+
+            <div class="overflow-y-auto pr-1 space-y-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-[#08120c] border border-[#2d4734]">
+                    <h3 class="text-emerald-300 font-bold text-sm sm:text-base mb-1">🔬 1. O Desafio Físico: Duas Estruturas Dissipativas Acopladas</h3>
+                    <p>Você assumirá o gabinete de crise governamental precisando manter dois sistemas termodinâmicos abertos vivos e estáveis ao mesmo tempo (<span class="font-mono-tech text-emerald-300">ΔU = Q − W</span>):</p>
+                    <ul class="list-disc list-inside mt-1.5 space-y-1 text-slate-300">
+                        <li><strong class="text-cyan-300">🌍 Clima Planetário:</strong> Controlado pelo Albedo (<span class="font-mono-tech">α</span>, fração de luz solar refletida) e pelos Gases de Efeito Estufa (<span class="font-mono-tech">GEE</span>), que retêm radiação infravermelha (<span class="font-mono-tech">P = ε · σ · A · T⁴</span>). Se a temperatura global passar de <strong class="text-white">16,1°C</strong>, o planeta superaquece o corpo humano!</li>
+                        <li><strong class="text-amber-300">🧍 Fisiologia Humana:</strong> Nosso corpo precisa manter a homeostase perto de <strong class="text-white">36,8°C</strong>. No calor, dependemos da evaporação do suor (<span class="font-mono-tech">Q = m · Lᵥ</span>) e da Reserva de Hidratação. Se faltar água ou a umidade for extrema (Bulbo Úmido), o suor não evapora e ocorre hipertermia!</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-[#08120c] border border-[#2d4734]">
+                        <h3 class="text-amber-300 font-bold text-sm mb-1">🏛️ 2. Comandos de Gabinete (Tributos, Taxar e Investir)</h3>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            Decisões <strong>sustentáveis agradam a população (+Aprovação)</strong>, decisões <strong>intermediárias são neutras (0%)</strong> e decisões <strong>não sustentáveis desagradam a população (-Aprovação)</strong>. Além disso, gerencie o caixa e a aprovação no <strong>Painel de Controle à esquerda</strong>:
+                        </p>
+                        <ul class="mt-1.5 space-y-1 text-[11.5px] text-slate-300">
+                            <li>• <strong>Alíquota de Tributos (Baixo | Médio | Alto):</strong> Altera a receita e a Aprovação a cada ciclo (<span class="text-emerald-300">+5% no Baixo</span>, <span class="text-slate-300">0% no Médio</span>, <span class="text-rose-400">-6% no Alto</span>).</li>
+                            <li>• <strong>🛢️ Taxar Fóssil (+R$ 22B):</strong> Caixa rápido e queda de -8 ppm de CO₂, mas custa -9% de Aprovação.</li>
+                            <li>• <strong>💧 Investir Social (-R$ 16B):</strong> Recupera +11% de Aprovação e +8% de Hidratação da população.</li>
+                            <li>• <strong>⚡ Investir P&amp;D (-R$ 18B):</strong> Adiciona +R$ 5,0 Bi/ciclo permanentes ao Dividendo Limpo (-4% de Aprovação).</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-[#08120c] border border-[#2d4734]">
+                        <h3 class="text-rose-400 font-bold text-sm mb-1">⏱️ 3. Dinâmica de Tempo e ⚠️ Eventos Aleatórios!</h3>
+                        <ul class="space-y-1.5 text-xs text-slate-300 leading-relaxed">
+                            <li>• <strong>Rodadas Regulares (3 opções):</strong> Você tem <strong class="text-white">1 minuto e 30 segundos (90s)</strong> para analisar os impactos físicos e econômicos.</li>
+                            <li>• <strong>Eventos Aleatórios (Com 2 opções em 30s ou Sem Opções):</strong> Ocorrem de forma espaçada, com <strong>pelo menos 3 rodadas de intervalo</strong> entre eles e <strong>no máximo 3 vezes por partida</strong> (incluindo emergências rápidas e fenômenos externos como <em>El Niño</em>, <em>La Niña</em> e <em>Domo de Calor</em>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PAINEL DE QR CODE E DOWNLOAD DIRETO NA TELA INICIAL PARA OS ESTUDANTES -->
+                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#091810] via-[#0d2217] to-[#091810] border border-emerald-500/50 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full">
+                        <div class="flex flex-col items-center flex-shrink-0">
+                            <div id="start-qrcode-box" class="bg-white p-3 rounded-xl shadow-lg flex items-center justify-center cursor-pointer transition transform hover:scale-105" style="min-width: 148px; min-height: 148px;" onclick="openProjectorMode()" title="Clique para ampliar o QR Code na tela cheia"></div>
+                            <span id="qr-status-hint" class="text-[10px] font-mono-tech text-emerald-300 mt-1">🔍 Clique para ampliar</span>
+                        </div>
+                        <div class="space-y-1.5 flex-1 w-full">
+                            <span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/40 font-bold">
+                                📲 Acesso Rápido para a Turma (QR Code Escaneável)
+                            </span>
+                            <h3 class="text-white font-bold text-xs sm:text-sm">
+                                Escaneie o QR Code ou Cole o Link Público da Partida
+                            </h3>
+                            <p class="text-[11px] text-slate-300 leading-snug">
+                                O QR Code agora utiliza alta nitidez óptica e encurtamento automático para leitura imediata pela câmera do celular.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                <input id="start-share-url-input" type="text" oninput="syncStartScreenQRCode(this.value)" class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded bg-[#060d09] border border-[#3a5a42] text-emerald-300 font-mono-tech text-xs" placeholder="Cole aqui o link do jogo...">
+                                <button onclick="shortenStartScreenUrl()" id="btn-start-shorten" class="px-2.5 py-1.5 rounded bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs transition">
+                                    ⚡ Encurtar Link
+                                </button>
+                                <button onclick="copyShareInput('start-share-url-input', 'start-copy-fb')" class="px-2.5 py-1.5 rounded bg-[#162b1e] hover:bg-emerald-800 border border-emerald-500/40 text-emerald-200 font-bold text-xs transition">
+                                    Copiar Link
+                                </button>
+                                <span id="start-copy-fb" class="hidden text-[11px] text-emerald-400 font-mono-tech font-bold">✓ Copiado!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex sm:flex-col gap-2 w-full sm:w-auto justify-center flex-shrink-0">
+                        <button onclick="openProjectorMode()" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-[#152a1d] hover:bg-[#1e3c2a] border border-emerald-400/60 text-emerald-200 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow whitespace-nowrap">
+                            📽️ Ampliar QR Code
+                        </button>
+                        <button onclick="downloadSingleFileHTML()" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-[#13252c] hover:bg-[#1b3540] border border-cyan-400/60 text-cyan-200 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow whitespace-nowrap">
+                            💾 Baixar Jogo (.HTML)
+                        </button>
+                        <button onclick="triggerPWAInstall()" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 border border-emerald-400/50 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow whitespace-nowrap">
+                            📱 Instalar no Celular
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IDENTIFICAÇÃO DO ESTUDANTE + DIFICULDADE + BOTÃO JOGAR -->
+            <div class="pt-4 mt-3 border-t border-[#294231] space-y-3">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-[#09140e] border border-emerald-500/50 rounded-2xl p-3">
+                    <label for="student-name-input" class="text-xs sm:text-sm font-bold text-emerald-300 flex items-center gap-1.5 whitespace-nowrap">
+                        👤 NOME DO(A) ESTUDANTE / EQUIPE:
+                    </label>
+                    <input id="student-name-input" type="text" maxlength="60" oninput="updateStudentNameState(this.value)" onkeydown="if(event.key==='Enter') startGameFromWelcome()" class="flex-1 px-3.5 py-2 rounded-xl bg-[#050b08] border border-[#3e6347] focus:border-emerald-400 focus:outline-none text-white font-semibold text-xs sm:text-sm" placeholder="Digite seu nome e turma (sairá no Relatório Final)...">
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 bg-[#122117] border border-[#5a7860] rounded-xl px-3.5 py-2 w-full sm:w-auto justify-center">
+                        <span class="text-xs font-bold text-slate-200">ESCOLHA A DIFICULDADE:</span>
+                        <button id="start-diff-easy" onclick="selectStartDifficulty('easy')" class="px-2.5 py-1 rounded text-xs font-bold transition">FÁCIL</button>
+                        <button id="start-diff-med" onclick="selectStartDifficulty('med')" class="px-2.5 py-1 rounded text-xs font-bold transition">MÉDIO</button>
+                        <button id="start-diff-hard" onclick="selectStartDifficulty('hard')" class="px-2.5 py-1 rounded text-xs font-bold transition">DIFÍCIL</button>
+                    </div>
+
+                    <button onclick="startGameFromWelcome()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-[0_0_25px_rgba(16,185,129,0.5)] transition transform hover:scale-[1.02]">
+                        ▶ INICIAR SIMULAÇÃO (JOGAR AGORA)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL DE ⚠️ EVENTO ALEATÓRIO! (IMPACTO EXTERNO SEM OPÇÕES)          -->
+    <!-- =================================================================== -->
+    <div id="modal-random-event" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#160d0d] border-2 border-rose-500 rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-[0_0_45px_rgba(239,68,68,0.45)] my-auto space-y-4">
+            <div class="flex items-center gap-3 border-b border-rose-500/40 pb-3">
+                <div class="w-12 h-12 rounded-2xl bg-rose-600/25 border border-rose-500 flex items-center justify-center text-2xl sm:text-3xl animate-bounce flex-shrink-0">
+                    ⚠️
+                </div>
+                <div>
+                    <span id="rand-ev-trigger-badge" class="text-[10px] font-mono-tech uppercase px-2.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/60 font-bold">
+                        ⚠️ EVENTO ALEATÓRIO! • FORÇAMENTO AMBIENTAL EXTERNO
+                    </span>
+                    <h2 id="rand-ev-title" class="text-lg sm:text-2xl font-extrabold text-white mt-1">
+                        Super El Niño Oscilação Sul (ENOS)
+                    </h2>
+                </div>
+            </div>
+
+            <div class="bg-[#0e0707] border border-rose-900/80 rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <p id="rand-ev-desc" class="text-slate-100 font-medium"></p>
+                <p id="rand-ev-physics" class="text-cyan-300 text-xs sm:text-[13px] border-t border-rose-950 pt-2"></p>
+            </div>
+
+            <div>
+                <h4 class="text-[11px] font-mono-tech uppercase text-rose-300 font-bold mb-2">
+                    ⚡ Penalidades Imediatas Aplicadas aos Sistemas (Sem Opção de Desvio):
+                </h4>
+                <div id="rand-ev-penalties" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono-tech text-xs">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <div class="bg-[#1b120c] border border-amber-500/40 rounded-xl p-3 text-xs text-amber-200 leading-relaxed">
+                <strong>💡 Dica do Prof. Gabriel:</strong> Utilize os botões de <strong>Tributos (Baixo/Médio/Alto)</strong>, <strong>🛢️ Taxar Fóssil</strong>, <strong>💧 Investir Social</strong> ou <strong>⚡ Investir P&amp;D</strong> no painel esquerdo para reequilibrar seu orçamento, sua popularidade e a reserva hídrica após este choque externo!
+            </div>
+
+            <div class="pt-2 text-right">
+                <button onclick="acknowledgeRandomEvent()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition">
+                    Compreendi — Absorver Impacto e Continuar Partida →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 0. MOTOR DE SÍNTESE FOTOGRÁFICA HD EM CANVAS (GARANTE 100% DE IMAGEM REALISTA)
+        // =========================================================================
+        function renderPhotorealisticSceneOnCanvas(theme, titleText) {
+            const canvas = document.getElementById('photoreal-scene-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            const palettes = {
+                wildfire: ['#1f0a06', '#7c2d12', '#ea580c', '#facc15'],
+                grid:     ['#06111f', '#1e3a8a', '#0284c7', '#38bdf8'],
+                drought:  ['#1c1105', '#78350f', '#d97706', '#fde047'],
+                city:     ['#090f1a', '#1e293b', '#0f766e', '#2dd4bf'],
+                ocean:    ['#04131d', '#0c4a6e', '#0284c7', '#7dd3fc'],
+                datacenter:['#051211', '#115e59', '#0d9488', '#5eead4'],
+                glacier:  ['#081420', '#1e40af', '#38bdf8', '#e0f2fe']
+            };
+            const pal = palettes[theme] || palettes.wildfire;
+
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, pal[0]);
+            skyGrad.addColorStop(0.55, pal[1]);
+            skyGrad.addColorStop(1, pal[2]);
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Brilho atmosférico / Sol ou Foco Térmico
+            const sunGrad = ctx.createRadialGradient(w * 0.72, h * 0.34, 15, w * 0.72, h * 0.34, 240);
+            sunGrad.addColorStop(0, pal[3]);
+            sunGrad.addColorStop(0.4, pal[2] + '88');
+            sunGrad.addColorStop(1, 'transparent');
+            ctx.fillStyle = sunGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Silhueta de relevo / horizonte
+            ctx.fillStyle = '#070e0a';
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            ctx.lineTo(0, h * 0.68);
+            ctx.quadraticCurveTo(w * 0.25, h * 0.58, w * 0.5, h * 0.70);
+            ctx.quadraticCurveTo(w * 0.78, h * 0.60, w, h * 0.72);
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function renderPhotorealAvatarFallbackCanvas() {
+            const canvas = document.getElementById('avatar-photoreal-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            const bg = ctx.createLinearGradient(0, 0, w, h);
+            bg.addColorStop(0, '#1e3a8a');
+            bg.addColorStop(1, '#0f172a');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.arc(w * 0.5, h * 0.52, 86, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#d4a373';
+            ctx.beginPath();
+            ctx.arc(w * 0.5, h * 0.45, 42, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#111827';
+            ctx.beginPath();
+            ctx.arc(w * 0.5, h * 0.95, 65, Math.PI, 0);
+            ctx.fill();
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const dataUrl = ev.target.result;
+                applyCustomAvatar(dataUrl);
+                try {
+                    localStorage.setItem('prof_gabriel_real_photo_v2', dataUrl);
+                } catch (e) {}
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyCustomAvatar(dataUrl) {
+            const img = document.getElementById('prof-avatar-img');
+            if (img && dataUrl) {
+                img.src = dataUrl;
+                img.style.opacity = '1';
+            }
+        }
+
+        function renderDecisionButtons(choices) {
+            const container = document.getElementById('choices-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            choices.forEach((ch, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'decision-option-btn w-full p-2.5 sm:px-3.5 sm:py-2.5 flex items-center justify-between gap-3 text-left';
+                btn.onclick = () => handleOptionClick(idx);
+
+                const costColor = ch.costText.startsWith('+')
+                    ? 'text-emerald-400'
+                    : (ch.costText === 'R$0B' ? 'text-amber-300' : 'text-[#f87171]');
+
+                btn.innerHTML = `
+                    <div class="text-xs sm:text-[13.5px] font-medium text-slate-100 leading-snug flex-1 whitespace-normal break-words">
+                        ${ch.label}
+                        <span class="font-mono-tech font-bold ${costColor} ml-1">(${ch.costText})</span>
+                    </div>
+                    <div class="radio-ring">
+                        <div class="radio-inner"></div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // =========================================================================
+        // 1. CONFIGURAÇÃO DOS 3 NÍVEIS DE DIFICULDADE (MAIS DIFÍCIL E ESTRATÉGICO)
+        //    90 SEGUNDOS NAS RODADAS REGULARES (3 OPÇÕES) E 30 SEGUNDOS NAS EMERGÊNCIAS (2 OPÇÕES)
+        // =========================================================================
+        const DIFFICULTY_SETTINGS = {
+            easy: {
+                name: 'FÁCIL',
+                initialBudget: 115.0,
+                initialPop: 66,
+                normalTime: 90,
+                emergencyTime: 30,
+                entropyDriftTG: 0.02,
+                entropyDriftRes: -1,
+                eventProb: 0.42,
+                randomShockBaseProb: 0.25,
+                costMultiplier: 1.0,
+                maxBadStreak: 4
+            },
+            med: {
+                name: 'MÉDIO',
+                initialBudget: 92.0,
+                initialPop: 58,
+                normalTime: 90,
+                emergencyTime: 30,
+                entropyDriftTG: 0.03,
+                entropyDriftRes: -2,
+                eventProb: 0.55,
+                randomShockBaseProb: 0.35,
+                costMultiplier: 1.2,
+                maxBadStreak: 3
+            },
+            hard: {
+                name: 'DIFÍCIL',
+                initialBudget: 74.0,
+                initialPop: 52,
+                normalTime: 90,
+                emergencyTime: 30,
+                entropyDriftTG: 0.05,
+                entropyDriftRes: -3,
+                eventProb: 0.68,
+                randomShockBaseProb: 0.48,
+                costMultiplier: 1.4,
+                maxBadStreak: 2
+            }
+        };
+
+        // Receita automática base reduzida para obrigar o uso estratégico de Tributos e Decretos
+        const TAX_CONFIG = {
+            low:  { label: 'Baixo', revenue: 8,  popDelta: +5, co2Delta: +5, txt: 'Receita: +R$ 8B/ciclo (+5% Pop | +5 ppm)' },
+            med:  { label: 'Médio', revenue: 14, popDelta:  0, co2Delta: +1, txt: 'Receita: +R$ 14B/ciclo (Equilíbrio)' },
+            high: { label: 'Alto',  revenue: 24, popDelta: -6, co2Delta: -5, txt: 'Receita: +R$ 24B/ciclo (-6% Pop | -5 ppm)' }
+        };
+
+        let currentDifficulty = 'med';
+        let state = {};
+        let activeDeck = [];
+        let usedEmergencyIds = [];
+        let usedRandomShockIds = [];
+        let lastSpecialEventRound = -99;
+        let totalSpecialEventsCount = 0;
+        let currentRoundIndex = 0;
+        let isEmergencyActive = false;
+        let currentEmergencyObj = null;
+        let emergencyAlreadyTriggeredInCycle = false;
+        let decreeUsedThisCycle = false;
+        let welcomeScreenOpen = true;
+        let pendingNextCycleFeedback = null;
+        let currentStudentName = "";
+
+        const TOTAL_ROUNDS = 10;
+        let timeLeft = 90;
+        let timerInterval = null;
+        let isPaused = false;
+        let pausedBeforeModal = false;
+        let decisionLog = [];
+
+        // =========================================================================
+        // 1.B BANCO DE 8 EVENTOS ALEATÓRIOS INEVITÁVEIS (SEM OPÇÕES, IMPACTO EXTERNO)
+        //     ACIONADOS QUANDO O JOGADOR TEM MUITAS DECISÕES BOAS SEGUIDAS (PARA DESAFIAR)
+        //     OU MUITAS DECISÕES RUINS SEGUIDAS (PARA PUNIR O DESEQUILÍBRIO)
+        // =========================================================================
+        const RANDOM_SHOCK_POOL = [
+            {
+                id: "shock_el_nino",
+                title: "Super El Niño Oscilação Sul (ENOS Fase Quente)",
+                desc: "O enfraquecimento dos ventos alísios no Oceano Pacífico Equatorial bloqueou a ressurgência de águas frias profundas e acumulou uma imensa massa de água superaquecida!",
+                physics: "Física do Evento: O oceano transfere quantidades colossais de Calor Sensível (Q = m · c · ΔT) e Calor Latente de Vaporização (Q = m · Lᵥ) para a atmosfera, alterando a circulação de Walker e provocando seca severa na Amazônia e no Nordeste e ondas de calor no país.",
+                deltas: { tempGlobal: +0.20, albedo: -0.01, co2: +7, tempBody: +0.12, reserve: -11, budget: -15, popularity: -6 }
+            },
+            {
+                id: "shock_la_nina",
+                title: "La Niña Intensa e Inundações Costeiras/Fluviais",
+                desc: "O resfriamento anômalo do Pacífico Central intensificou frentes frias e corredores de umidade extremos, provocando chuvas torrenciais que romperam estradas, adutoras e subestações!",
+                physics: "Física do Evento: A condensação acelerada de bilhões de toneladas de vapor d'água nas nuvens libera Calor Latente na alta troposfera, convertendo energia térmica em energia cinética de tempestades severas e exigindo reconstrução imediata de infraestrutura.",
+                deltas: { tempGlobal: -0.03, albedo: 0, co2: +3, tempBody: +0.07, reserve: -8, budget: -18, popularity: -7 }
+            },
+            {
+                id: "shock_heat_dome",
+                title: "Bloqueio Atmosférico e Domo de Calor (Compressão Adiabática)",
+                desc: "Um sistema de alta pressão atmosférica estacionou sobre o continente por duas semanas, funcionando como uma tampa que empurra o ar para baixo e impede a formação de nuvens!",
+                physics: "Física do Evento: Pela 1ª Lei da Termodinâmica (ΔU = Q − W), quando a atmosfera realiza trabalho de compressão sobre o ar que desce sem troca rápida de calor (compressão adiabática), a energia interna (ΔU) e a temperatura do ar junto ao solo disparam!",
+                deltas: { tempGlobal: +0.18, albedo: -0.01, co2: +6, tempBody: +0.16, reserve: -13, budget: -14, popularity: -8 }
+            },
+            {
+                id: "shock_volcano_so2",
+                title: "Pluma Transcontinental de Cinzas Vulcânicas e Chuva Ácida",
+                desc: "Uma erupção vulcânica explosiva na cordilheira andina lançou milhões de toneladas de dióxido de enxofre (SO₂) e cinzas finas que foram trazidas pelas correntes de jato sobre o território nacional!",
+                physics: "Física do Evento: Na atmosfera úmida, o SO₂ reage formando aerossóis ácidos (H₂SO₄) que acidificam mananciais e prejudicam lavouras, enquanto as partículas finas inflamam as vias respiratórias da população e exigem gastos emergenciais no SUS.",
+                deltas: { tempGlobal: +0.04, albedo: -0.01, co2: +5, tempBody: +0.09, reserve: -9, budget: -16, popularity: -7 }
+            },
+            {
+                id: "shock_amoc_henrys_law",
+                title: "Anomalia Termohalina Oceânica e Escape de CO₂ (Lei de Henry)",
+                desc: "O aquecimento superficial do Atlântico Sul reduziu a densidade da água e desacelerou as correntes marinhas, fazendo o oceano absorver muito menos gás carbônico neste ciclo!",
+                physics: "Física do Evento: Pela Lei de Henry da Físico-Química, a solubilidade de gases (como o CO₂) em líquidos cai quando a temperatura da água aumenta. Com o mar mais quente, parte do carbono dissolvido escapa de volta para a atmosfera!",
+                deltas: { tempGlobal: +0.16, albedo: -0.01, co2: +11, tempBody: +0.08, reserve: -7, budget: -13, popularity: -5 }
+            },
+            {
+                id: "shock_geomagnetic_joule",
+                title: "Tempestade Solar Geomagnética e Sobrecarga por Efeito Joule",
+                desc: "Uma ejeção de massa coronal do Sol atingiu a magnetosfera terrestre, induzindo correntes parasitas nas linhas de transmissão de longa distância e queimando transformadores!",
+                physics: "Física do Evento: As correntes geomagnéticas induzidas elevam a corrente elétrica total (i) nos enrolamentos de cobre dos transformadores, dissipando calor extremo por Efeito Joule (P = R · i²) e exigindo substituição urgente de equipamentos.",
+                deltas: { tempGlobal: +0.03, albedo: 0, co2: +4, tempBody: +0.08, reserve: -8, budget: -19, popularity: -6 }
+            },
+            {
+                id: "shock_black_carbon_albedo",
+                title: "Corrente de Fuligem Transfronteiriça (Queda Brusca do Albedo α)",
+                desc: "Ventos de altitude trouxeram uma densa camada de fuligem (Black Carbon) de incêndios continentais externos, escurecendo superfícies urbanas, reservatórios e geleiras andinas!",
+                physics: "Física do Evento: Partículas escuras de carbono absorvem quase todo o espectro visível da radiação solar, reduzindo o Albedo Planetário (α) e convertendo luz solar diretamente em Calor Sensível na superfície!",
+                deltas: { tempGlobal: +0.17, albedo: -0.02, co2: +8, tempBody: +0.10, reserve: -8, budget: -14, popularity: -6 }
+            },
+            {
+                id: "shock_wet_bulb_spike",
+                title: "Pico Súbito de Umidade de Bulbo Úmido (Trava da Sudorese)",
+                desc: "A combinação de mar quente com ventos estagnados elevou a umidade relativa para perto de 92% sob calor de 37°C em várias regiões metropolitanas!",
+                physics: "Física do Evento: Quando a pressão parcial de vapor d'água no ar se iguala à pressão de saturação na pele, a taxa de evaporação do suor cai a zero (Q = m · Lᵥ → 0). O suor escorre sem resfriar o corpo, lotando hospitais com exaustão térmica!",
+                deltas: { tempGlobal: +0.10, albedo: 0, co2: +4, tempBody: +0.18, reserve: -14, budget: -15, popularity: -8 }
+            }
+        ];
+
+        // =========================================================================
+        // 2. BANCO DE CENÁRIOS PRINCIPAIS (90 SEGUNDOS CADA, 3 OPÇÕES COMPLETAS)
+        // =========================================================================
+        const SCENARIO_POOL = [
+            // --- 1º MOMENTO: PROBLEMATIZAÇÃO INICIAL (CICLOS 1 A 3) ---
+            {
+                id: "sc_salas_aula_albedo",
+                momentGroup: 1,
+                freireTitle: "PROBLEMATIZAÇÃO INICIAL",
+                sceneTheme: "city",
+                leadWord: "CALOR NAS ESCOLAS!",
+                subtitle: "Em dias de sol forte, telhados escuros de fibrocimento absorvem quase toda a radiação solar e transformam as salas de aula em estufas, causando dor de cabeça e queda de atenção nos estudantes. Qual política nacional adotar?",
+                photoUrl: "https://images.pexels.com/photos/256395/pexels-photo-256395.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Albedo Escolar (α), Radiação Solar e Conforto Térmico dos Estudantes",
+                profPrompt: "Pensem na camisa preta vs. camisa branca no sol! Telhados claros refletem a luz solar (aumentam o Albedo α) e painéis solares geram energia limpa enquanto fazem sombra no telhado!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Pintar telhados de branco reflexivo (Alto Albedo α), instalar painéis solares e plantar árvores nos pátios",
+                        costText: "-R$24B",
+                        deltas: { tempGlobal: -0.08, albedo: +0.02, co2: -8, tempBody: -0.06, dissipation: +7, reserve: +6, budget: -24, popularity: +6 },
+                        profFeedback: "Excelente! Aumentamos o Albedo (α) dos telhados e criamos microclima fresco nas escolas!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Instalar apenas ventiladores comuns nas paredes mantendo os telhados escuros sem árvores",
+                        costText: "-R$9B",
+                        deltas: { tempGlobal: +0.03, albedo: 0, co2: +3, tempBody: +0.03, dissipation: +1, reserve: -2, budget: -9, popularity: +1 },
+                        profFeedback: "Medida paliativa: quando o telhado está muito quente, o ventilador apenas sopra ar quente sobre os alunos."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Cortar a verba de infraestrutura escolar e manter salas abafadas sob sol forte sem gasto imediato",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.09, albedo: -0.01, co2: +6, tempBody: +0.12, dissipation: -7, reserve: -8, budget: 0, popularity: -10 },
+                        profFeedback: "Economia imediata (R$ 0B) que custou caro: o calor extremo desidratou os estudantes e derrubou a aprovação!"
+                    }
+                ]
+            },
+            {
+                id: "sc_ponto_onibus_ilhas_calor",
+                momentGroup: 1,
+                freireTitle: "PROBLEMATIZAÇÃO INICIAL",
+                sceneTheme: "city",
+                leadWord: "ILHAS DE CALOR URBANO!",
+                subtitle: "Nos centros urbanos cobertos de asfalto preto e concreto, a temperatura chega a ficar 6°C mais alta que nos parques arborizados, fazendo trabalhadores e estudantes passarem mal nos pontos de ônibus. O que fazer?",
+                photoUrl: "https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Ilhas de Calor, Calor Específico do Asfalto (Q = m · c · ΔT) e Mobilidade",
+                profPrompt: "O asfalto escuro tem baixo Albedo (α) e baixo calor específico, esquentando rápido e irradiando infravermelho (P = ε · σ · A · T⁴) no rosto das pessoas!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Criar corredores verdes arborizados, abrigos com teto solar/vegetal e frota de ônibus elétricos",
+                        costText: "-R$28B",
+                        deltas: { tempGlobal: -0.09, albedo: +0.02, co2: -10, tempBody: -0.07, dissipation: +8, reserve: +7, budget: -28, popularity: +5 },
+                        profFeedback: "Transformação urbana exemplar! As árvores evaporam água (resfriamento evaporativo) e os ônibus elétricos cortam a fumaça!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Colocar coberturas metálicas simples nos pontos sem mudar os ônibus a diesel nem plantar árvores",
+                        costText: "-R$8B",
+                        deltas: { tempGlobal: +0.04, albedo: 0, co2: +4, tempBody: +0.04, dissipation: -1, reserve: -2, budget: -8, popularity: 0 },
+                        profFeedback: "Coberturas metálicas sem isolamento esquentam no sol do meio-dia e os ônibus a diesel continuam poluindo."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Derrubar árvores urbanas para alargar avenidas asfaltadas e subsidiar óleo diesel fóssil",
+                        costText: "+R$10B",
+                        deltas: { tempGlobal: +0.15, albedo: -0.02, co2: +13, tempBody: +0.13, dissipation: -8, reserve: -9, budget: +10, popularity: -9 },
+                        profFeedback: "Arrecadamos taxas do petróleo (+R$ 10B), mas o asfalto sem sombra agravou a ilha de calor e a desidratação!"
+                    }
+                ]
+            },
+            {
+                id: "sc_celular_data_center_joule",
+                momentGroup: 1,
+                freireTitle: "PROBLEMATIZAÇÃO INICIAL",
+                sceneTheme: "datacenter",
+                leadWord: "EFEITO JOULE E SERVIDORES!",
+                subtitle: "Assim como o celular esquenta na mão quando rodamos jogos pesados, gigantescos Data Centers de Inteligência Artificial dissipam calor intenso por Efeito Joule (P = R · i²) e pedem bilhões de litros de água para resfriamento.Qual regra aprovar?",
+                photoUrl: "https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Dissipação por Efeito Joule (P = R · i²) em Processadores e Uso da Água",
+                profPrompt: "Toda corrente elétrica atravessando circuitos gera calor (P = R · i²). Vamos exigir resfriamento em circuito fechado com energia limpa ou liberar água potável dos rios?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Exigir energia 100% solar/eólica própria, resfriamento em circuito fechado sem gastar água potável e reaproveitamento térmico",
+                        costText: "-R$22B",
+                        deltas: { tempGlobal: -0.07, albedo: +0.01, co2: -9, tempBody: -0.04, dissipation: +5, reserve: +7, budget: -22, popularity: +4 },
+                        profFeedback: "Tecnologia sustentável de ponta! Evitamos o desperdício de água potável e limpamos a matriz elétrica!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Cobrar tarifa comum de água e permitir que usem a rede elétrica tradicional nos horários de pico",
+                        costText: "-R$5B",
+                        deltas: { tempGlobal: +0.06, albedo: 0, co2: +6, tempBody: +0.04, dissipation: -2, reserve: -4, budget: -5, popularity: -1 },
+                        profFeedback: "O consumo elevado pressionou as represas locais e exigiu acionamento parcial de termelétricas."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Dar isenção total para Data Centers usarem água potável das cidades e energia de termelétricas a carvão",
+                        costText: "+R$14B",
+                        deltas: { tempGlobal: +0.16, albedo: -0.01, co2: +14, tempBody: +0.11, dissipation: -7, reserve: -11, budget: +14, popularity: -8 },
+                        profFeedback: "As taxas entraram no caixa (+R$ 14B), mas faltou água nos bairros (-11% Reserva) e o CO₂ disparou (+14 ppm)!"
+                    }
+                ]
+            },
+            {
+                id: "sc_queima_lixo_metano",
+                momentGroup: 1,
+                freireTitle: "PROBLEMATIZAÇÃO INICIAL",
+                sceneTheme: "wildfire",
+                leadWord: "LIXÕES E BIOGÁS!",
+                subtitle: "A decomposição de restos de comida em lixões a céu aberto libera gás metano (CH₄), que retém 28 vezes mais calor infravermelho que o CO₂ e causa incêndios subterrâneos com fumaça tóxica perto de bairros populares. Qual solução adotar?",
+                photoUrl: "https://images.pexels.com/photos/128421/pexels-photo-128421.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Captura de Biogás (CH₄), Conversão Termoelétrica Limpa e Saúde Respiratória",
+                profPrompt: "Em vez de deixar o metano subir para a atmosfera e agravar o Efeito Estufa, podemos capturá-lo em biodigestores para gerar eletricidade e adubo!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Implantar usinas de biogás, reciclagem com cooperativas e compostagem em todas as regiões",
+                        costText: "-R$23B",
+                        deltas: { tempGlobal: -0.09, albedo: +0.01, co2: -11, tempBody: -0.05, dissipation: +6, reserve: +6, budget: -23, popularity: +7 },
+                        profFeedback: "Economia circular perfeita! Transformamos um gás estufa potente em energia elétrica limpa e renda!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Apenas cobrir os lixões com terra sem capturar o metano nem investir em reciclagem",
+                        costText: "-R$7B",
+                        deltas: { tempGlobal: +0.05, albedo: 0, co2: +5, tempBody: +0.03, dissipation: -2, reserve: -2, budget: -7, popularity: -1 },
+                        profFeedback: "Cobrir com terra reduz o mau cheiro imediato, mas o gás metano continua escapando pelas frestas para a atmosfera."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Manter lixões abertos queimando resíduos a céu aberto para não gastar nada do orçamento agora",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.14, albedo: -0.01, co2: +12, tempBody: +0.11, dissipation: -6, reserve: -7, budget: 0, popularity: -9 },
+                        profFeedback: "Custo imediato zero (R$ 0B), mas a fumaça tóxica e o metano agravaram o aquecimento global e as doenças respiratórias!"
+                    }
+                ]
+            },
+
+            // --- 2º MOMENTO: ORGANIZAÇÃO DO CONHECIMENTO (CICLOS 4 A 7) ---
+            {
+                id: "sc_bulbo_umido_suor",
+                momentGroup: 2,
+                freireTitle: "ORGANIZAÇÃO DO CONHECIMENTO",
+                sceneTheme: "drought",
+                leadWord: "CALOR LATENTE E SUOR!",
+                subtitle: "No mormaço (calor alto com ar muito úmido), o suor escorre pela pele mas NÃO evapora! Pela física (Q = m · Lᵥ), o suor só retira calor do corpo quando passa do estado líquido para o gasoso. Como proteger trabalhadores rurais e urbanos?",
+                photoUrl: "https://images.pexels.com/photos/60013/desert-drought-dehydrated-clay-soil-60013.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Calor Latente de Vaporização (Q = m · Lᵥ) e Limite de Bulbo Úmido",
+                profPrompt: "Conceito central da Termodinâmica: a evaporação é um processo endotérmico (Q = m · Lᵥ, onde Lᵥ ≈ 2.400 J/g). Se o ar já está saturado de umidade, o suor não evapora e a temperatura interna do corpo sobe!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Criar pontos de hidratação e resfriamento solar, pausas térmicas na lei trabalhista e arborização",
+                        costText: "-R$25B",
+                        deltas: { tempGlobal: -0.07, albedo: +0.01, co2: -7, tempBody: -0.08, dissipation: +9, reserve: +9, budget: -25, popularity: +7 },
+                        profFeedback: "Física aplicada à vida! Garantimos hidratação e ambientes desumidificados para o corpo humano dissipar calor!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Distribuir apenas garrafas d'água sem pausas no sol forte nem locais de resfriamento",
+                        costText: "-R$8B",
+                        deltas: { tempGlobal: +0.03, albedo: 0, co2: +3, tempBody: +0.05, dissipation: 0, reserve: +1, budget: -8, popularity: 0 },
+                        profFeedback: "Beber água ajuda, mas sob mormaço extremo a taxa de evaporação continua travada pela alta umidade."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Aumentar a jornada de trabalho sob sol de meio-dia sem pausas para acelerar exportações imediatas",
+                        costText: "+R$12B",
+                        deltas: { tempGlobal: +0.11, albedo: -0.01, co2: +9, tempBody: +0.16, dissipation: -10, reserve: -11, budget: +12, popularity: -11 },
+                        profFeedback: "O caixa subiu +R$ 12B no curto prazo, mas houve surto de hipertermia e exaustão térmica nos trabalhadores!"
+                    }
+                ]
+            },
+            {
+                id: "sc_rios_voadores_amazonia",
+                momentGroup: 2,
+                freireTitle: "ORGANIZAÇÃO DO CONHECIMENTO",
+                sceneTheme: "wildfire",
+                leadWord: "RIOS VOADORES EM RISCO!",
+                subtitle: "Uma única árvore grande da Amazônia bombeia até 1.000 litros de vapor d'água por dia para o céu (evapotranspiração), formando nuvens que levam chuva para o Centro-Oeste, Sudeste e Sul. O avanço de grileiros ameaça esse motor hídrico! O que fazer?",
+                photoUrl: "https://images.pexels.com/photos/975771/pexels-photo-975771.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Bomba Biótica de Umidade, Calor Latente e Ciclo Hidrológico Sul-Americano",
+                profPrompt: "A floresta em pé funciona como um imenso ar-condicionado evaporativo: absorve energia solar para evaporar água (Q = m · Lᵥ) sem deixar a temperatura do solo disparar!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Zerar o desmatamento ilegal com monitoramento por satélite, bioeconomia florestal e reflorestamento",
+                        costText: "-R$29B",
+                        deltas: { tempGlobal: -0.12, albedo: +0.02, co2: -13, tempBody: -0.06, dissipation: +7, reserve: +10, budget: -29, popularity: +6 },
+                        profFeedback: "Protegemos os Rios Voadores! A evapotranspiração da floresta garantiu chuva nas represas e clima ameno!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Manter fiscalização parcial apenas nas áreas mais visíveis sem investir em bioeconomia",
+                        costText: "-R$9B",
+                        deltas: { tempGlobal: +0.05, albedo: -0.01, co2: +6, tempBody: +0.04, dissipation: -2, reserve: -4, budget: -9, popularity: -2 },
+                        profFeedback: "O desmatamento continuou avançando nas bordas da floresta, reduzindo o volume de chuvas nas bacias hidrográficas."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Liberar desmatamento e queimadas para cobrança de taxas rápidas de exportação de madeira e gado",
+                        costText: "+R$16B",
+                        deltas: { tempGlobal: +0.19, albedo: -0.02, co2: +16, tempBody: +0.12, dissipation: -8, reserve: -12, budget: +16, popularity: -10 },
+                        profFeedback: "Entraram +R$ 16B imediatos, mas secamos os Rios Voadores (-12% Reserva Hídrica) e lançamos +16 ppm de CO₂!"
+                    }
+                ]
+            },
+            {
+                id: "sc_lei_henry_oceanos",
+                momentGroup: 2,
+                freireTitle: "ORGANIZAÇÃO DO CONHECIMENTO",
+                sceneTheme: "ocean",
+                leadWord: "LEI DE HENRY NOS OCEANOS!",
+                subtitle: "Sabe quando o refrigerante esquenta e perde todo o gás rápido? Pela Lei de Henry, gases são menos solúveis em líquidos quentes! Com o oceano aquecendo, o mar absorve menos CO₂ e os corais sofrem branqueamento térmico. Qual política adotar?",
+                photoUrl: "https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Solubilidade de Gases em Líquidos (Lei de Henry), Acidificação e Energia Eólica Offshore",
+                profPrompt: "A analogia do refrigerante quente explica perfeitamente a Lei de Henry: se deixarmos o oceano esquentar, ele deixa de absorver CO₂ e ainda devolve gás carbônico para a atmosfera!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Restaurar manguezais e pradarias marinhas (Carbono Azul) e substituir plataformas fósseis por eólicas no mar",
+                        costText: "-R$27B",
+                        deltas: { tempGlobal: -0.10, albedo: +0.01, co2: -12, tempBody: -0.05, dissipation: +5, reserve: +6, budget: -27, popularity: +5 },
+                        profFeedback: "Ciência marinha aplicada! Os manguezais sequestram até 10x mais carbono por hectare e protegem a vida costeira!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Criar apenas áreas de pesca controlada sem reduzir o despejo térmico nem investir em Carbono Azul",
+                        costText: "-R$7B",
+                        deltas: { tempGlobal: +0.05, albedo: 0, co2: +5, tempBody: +0.03, dissipation: -1, reserve: -2, budget: -7, popularity: -1 },
+                        profFeedback: "Sem cortar as emissões de carbono e calor, a temperatura superficial do mar continuou subindo."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Leiloar blocos de petróleo em recifes de corais e manguezais por bônus bilionário imediato",
+                        costText: "+R$18B",
+                        deltas: { tempGlobal: +0.17, albedo: -0.02, co2: +15, tempBody: +0.09, dissipation: -6, reserve: -8, budget: +18, popularity: -9 },
+                        profFeedback: "O bônus imediato (+R$ 18B) destruiu berçários marinhos e acelerou o efeito estufa em +15 ppm!"
+                    }
+                ]
+            },
+            {
+                id: "sc_permafrost_albedo_gelo",
+                momentGroup: 2,
+                freireTitle: "ORGANIZAÇÃO DO CONHECIMENTO",
+                sceneTheme: "glacier",
+                leadWord: "RETROALIMENTAÇÃO GELO-ALBEDO!",
+                subtitle: "O gelo branco reflete até 85% da luz solar (α ≈ 0,85), mas quando derrete expõe a água escura ou o solo (α ≈ 0,10), que absorve muito mais calor e derrete ainda mais gelo! A ONU propõe um pacto global de corte de emissões. Como o país vai se posicionar?",
+                photoUrl: "https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Feedback Positivo Gelo-Albedo (α) e Desgaseificação de Metano no Permafrost",
+                profPrompt: "Cuidado com a palavra 'positivo' na Física: um Feedback Positivo na termodinâmica não é algo bom, é um ciclo que se autoamplifica e empurra o clima para o colapso!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Liderar o corte de metano e CO₂ com biocombustíveis avançados, hidrogênio verde e reflorestamento",
+                        costText: "-R$30B",
+                        deltas: { tempGlobal: -0.13, albedo: +0.02, co2: -14, tempBody: -0.06, dissipation: +6, reserve: +6, budget: -30, popularity: +6 },
+                        profFeedback: "Liderança científica! Ajudamos a frear o derretimento polar, preservando o Albedo planetário (+0.02)!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Assinar metas apenas para daqui a 30 anos mantendo o uso atual de combustíveis fósseis",
+                        costText: "-R$6B",
+                        deltas: { tempGlobal: +0.06, albedo: -0.01, co2: +6, tempBody: +0.04, dissipation: -2, reserve: -3, budget: -6, popularity: -2 },
+                        profFeedback: "Adiar a descarbonização mantém a perda gradual de gelo e a queda do Albedo planetário."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Abandonar o acordo climático e ampliar a queima de óleo combustível pesado na indústria",
+                        costText: "+R$15B",
+                        deltas: { tempGlobal: +0.18, albedo: -0.02, co2: +16, tempBody: +0.10, dissipation: -6, reserve: -7, budget: +15, popularity: -10 },
+                        profFeedback: "Ganho imediato (+R$ 15B), mas a queda do Albedo (-0.02) acelerou o aquecimento global em +0.18°C!"
+                    }
+                ]
+            },
+
+            // --- 3º MOMENTO: APLICAÇÃO DO CONHECIMENTO (CICLOS 8 A 10) ---
+            {
+                id: "sc_cidades_esponja_drenagem",
+                momentGroup: 3,
+                freireTitle: "APLICAÇÃO DO CONHECIMENTO",
+                sceneTheme: "city",
+                leadWord: "CIDADES-ESPONJA vs. CONCRETO!",
+                subtitle: "Nossas metrópoles sofrem com um paradoxo: quando chove forte, a água não infiltra no asfalto impermeável e causa enchentes; uma semana depois, falta água nas represas e o ar fica seco e escaldante! Qual plano diretor aprovar?",
+                photoUrl: "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Engenharia de Cidades-Esponja, Permeabilidade do Solo e Resfriamento Evaporativo",
+                profPrompt: "No 3º Momento Pedagógico aplicamos a ciência para transformar a realidade: Cidades-Esponja usam parques alagáveis e pavimentos porosos que guardam a água da chuva para resfriar o ar depois!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Construir Cidades-Esponja com parques lineares permeáveis, tetos verdes e cisternas solares",
+                        costText: "-R$31B",
+                        deltas: { tempGlobal: -0.10, albedo: +0.02, co2: -10, tempBody: -0.07, dissipation: +8, reserve: +11, budget: -31, popularity: +8 },
+                        profFeedback: "Solução estrutural brilhante! As Cidades-Esponja recarregam os lençóis freáticos (+11% Reserva) e resfriam os bairros!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Construir apenas piscinões de concreto subterrâneos sem arborizar a superfície",
+                        costText: "-R$14B",
+                        deltas: { tempGlobal: +0.03, albedo: 0, co2: +4, tempBody: +0.03, dissipation: 0, reserve: +1, budget: -14, popularity: 0 },
+                        profFeedback: "Piscinões de concreto retêm parte da enxurrada, mas não recarregam o solo nem diminuem o calor na superfície."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Canalizar os rios em caixas de concreto fechado e vender as margens para especulação imobiliária",
+                        costText: "+R$17B",
+                        deltas: { tempGlobal: +0.15, albedo: -0.02, co2: +12, tempBody: +0.12, dissipation: -7, reserve: -10, budget: +17, popularity: -11 },
+                        profFeedback: "A venda de terrenos rendeu +R$ 17B agora, mas impermeabilizou o solo (-10% Reserva) e multiplicou as enchentes e o calor!"
+                    }
+                ]
+            },
+            {
+                id: "sc_transicao_matriz_energetica",
+                momentGroup: 3,
+                freireTitle: "APLICAÇÃO DO CONHECIMENTO",
+                sceneTheme: "grid",
+                leadWord: "MATRIZ ENERGÉTICA NACIONAL!",
+                subtitle: "Para garantir eletricidade para hospitais, escolas, indústrias e residências nos próximos anos sem travar o orçamento nem superaquecer a atmosfera, o Ministério de Minas e Energia apresenta três planos. Qual você assina?",
+                photoUrl: "https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Segunda Lei da Termodinâmica: Eficiência Exergética Renovável vs. Ciclos Térmicos Fósseis",
+                profPrompt: "Pela 2ª Lei da Termodinâmica (Carnot), usinas a carvão e óleo desperdiçam mais de 60% da energia queimada sob a forma de calor residual e CO₂. Já a solar e a eólica convertem fluxo natural direto em eletricidade!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Plano Renovável Integrado: fazendas solares/eólicas, linhas de transmissão inteligentes e baterias",
+                        costText: "-R$33B",
+                        deltas: { tempGlobal: -0.14, albedo: +0.01, co2: -15, tempBody: -0.06, dissipation: +7, reserve: +8, budget: -33, popularity: +7 },
+                        profFeedback: "Decisão histórica! Cortamos -15 ppm de GEE e garantimos energia limpa e barata para toda a sociedade!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Plano Misto: metade em gás natural fóssil e metade em pequenas centrais elétricas",
+                        costText: "-R$13B",
+                        deltas: { tempGlobal: +0.04, albedo: 0, co2: +5, tempBody: +0.03, dissipation: 0, reserve: -2, budget: -13, popularity: +1 },
+                        profFeedback: "O gás natural emite menos que o carvão, mas ainda adiciona CO₂ e metano na atmosfera."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Plano Carbono Barato: reativar termelétricas a carvão e óleo combustível com subsídio imediato",
+                        costText: "+R$16B",
+                        deltas: { tempGlobal: +0.20, albedo: -0.02, co2: +18, tempBody: +0.13, dissipation: -8, reserve: -9, budget: +16, popularity: -10 },
+                        profFeedback: "Recebemos +R$ 16B de outorgas fósseis, mas lançamos +18 ppm de CO₂ e elevamos a temperatura global em +0.20°C!"
+                    }
+                ]
+            },
+            {
+                id: "sc_agroecologia_irrigacao_solar",
+                momentGroup: 3,
+                freireTitle: "APLICAÇÃO DO CONHECIMENTO",
+                sceneTheme: "drought",
+                leadWord: "ÁGUA, SOLO E ALIMENTOS!",
+                subtitle: "O aquecimento do solo aumenta a evaporação nas lavouras, encarecendo os alimentos na feira e consumindo 70% da água doce do país em pivôs de irrigação antigos que desperdiçam água ao meio-dia. Qual política agrícola implantar?",
+                photoUrl: "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Sistemas Agroflorestais (Integração Lavoura-Floresta), Albedo do Solo e Gotejamento Solar",
+                profPrompt: "Solo nu sob sol forte esquenta acima de 50°C, matando microrganismos e evaporando toda a água. Já sistemas agroflorestais com irrigação por gotejamento mantêm o solo úmido e sequestram carbono!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Financiar Sistemas Agroflorestais, irrigação por gotejamento solar e cobertura vegetal do solo",
+                        costText: "-R$26B",
+                        deltas: { tempGlobal: -0.11, albedo: +0.02, co2: -12, tempBody: -0.06, dissipation: +7, reserve: +11, budget: -26, popularity: +8 },
+                        profFeedback: "Comida mais barata na mesa e represas cheias (+11% Reserva)! A cobertura vegetal protegeu o solo do superaquecimento!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Manter o modelo atual de irrigação por aspersão com pequenos descontos na conta de luz rural",
+                        costText: "-R$9B",
+                        deltas: { tempGlobal: +0.04, albedo: 0, co2: +4, tempBody: +0.03, dissipation: -1, reserve: -4, budget: -9, popularity: 0 },
+                        profFeedback: "Irrigar por jatos de água sob o sol do meio-dia faz grande parte da água evaporar antes mesmo de tocar as raízes."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Liberar captação ilimitada de rios e aquíferos e queima de palhada para reduzir custos imediatos",
+                        costText: "+R$11B",
+                        deltas: { tempGlobal: +0.16, albedo: -0.02, co2: +14, tempBody: +0.11, dissipation: -7, reserve: -13, budget: +11, popularity: -9 },
+                        profFeedback: "Entraram +R$ 11B de taxas imediatas, mas os rios baixaram drasticamente (-13% Reserva) e a queima de palhada poluiu o ar!"
+                    }
+                ]
+            },
+            {
+                id: "sc_pactos_finais_descarbonizacao",
+                momentGroup: 3,
+                freireTitle: "APLICAÇÃO DO CONHECIMENTO",
+                sceneTheme: "datacenter",
+                leadWord: "PACTO NACIONAL PELA VIDA!",
+                subtitle: "Chegamos ao momento decisivo da nossa gestão! Precisamos consolidar uma lei permanente que integre Saúde Pública (SUS resiliente ao calor), Educação Científica nas escolas e Economia Descarbonizada. Qual projeto enviar ao Congresso?",
+                photoUrl: "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Síntese CTSA: Governança Termodinâmica das Estruturas Dissipativas (Clima e Sociedade)",
+                profPrompt: "Para fechar com chave de ouro: vimos que Clima, Corpo Humano, Orçamento e Sociedade formam um único sistema acoplado. Qual legado científico deixaremos para o país?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Aprovar o Marco Nacional de Transição Ecológica, SUS Climatizado Solar e Fundo de Ciência nas Escolas",
+                        costText: "-R$30B",
+                        deltas: { tempGlobal: -0.14, albedo: +0.02, co2: -15, tempBody: -0.08, dissipation: +9, reserve: +10, budget: -30, popularity: +10 },
+                        profFeedback: "Legado extraordinário! Unimos a Física Termodinâmica à justiça social, estabilizando o clima e a saúde da população!"
+                    },
+                    {
+                        tier: "neutral",
+                        label: "Aprovar apenas metas voluntárias não obrigatórias para empresas e estados",
+                        costText: "-R$6B",
+                        deltas: { tempGlobal: +0.04, albedo: 0, co2: +5, tempBody: +0.03, dissipation: 0, reserve: -2, budget: -6, popularity: 0 },
+                        profFeedback: "Metas voluntárias sem investimento público estrutural produzem avanços lentos diante da urgência climática."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Revogar as leis ambientais e vender reservas estratégicas de água e minérios por caixa imediato",
+                        costText: "+R$20B",
+                        deltas: { tempGlobal: +0.21, albedo: -0.02, co2: +18, tempBody: +0.14, dissipation: -9, reserve: -12, budget: +20, popularity: -12 },
+                        profFeedback: "O caixa imediato (+R$ 20B) cobrou um preço altíssimo no aquecimento global (+0.21°C) e na saúde coletiva!"
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. BANCO DE 10 EVENTOS DE EMERGÊNCIA (30 SEGUNDOS CADA, 2 OPÇÕES)
+        //    CUSTOS IMEDIATOS REALISTAS (OMISSÃO/CORTE TEM CUSTO IMEDIATO R$ 0B OU BAIXO)
+        // =========================================================================
+        const EMERGENCY_POOL = [
+            {
+                id: "em_queimadas",
+                sceneTheme: "wildfire",
+                leadWord: "CRÍTICO!",
+                subtitle: "O avanço do desmatamento e o calor extremo inflamaram o Cerrado e a Amazônia! A fumaça escura reduz o Albedo (α) e dificulta a respiração nas cidades. Qual será a resposta em 30 segundos?",
+                photoUrl: "https://images.pexels.com/photos/51951/forest-fire-fire-smoke-conservation-51951.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Emergência Ambiental: Combate Rápido a Incêndios Florestais",
+                profPrompt: "Emergência na tela! Você tem 30 segundos para decidir. Enviar as brigadas tem custo imediato, mas não fazer nada destrói o Albedo (α) e a saúde pública!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Mobilizar brigadas federais de emergência, aeronaves e corredores de resgate ambiental",
+                        costText: "-R$10B",
+                        deltas: { tempGlobal: -0.05, albedo: +0.01, co2: -5, tempBody: -0.04, dissipation: +4, reserve: +4, budget: -10, popularity: +6 },
+                        profFeedback: "Resposta rápida e eficiente! Com -R$ 10B controlamos as chamas, evitamos a fuligem e protegemos a população (+6% Aprovação)."
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Não enviar aeronaves federais e deixar o fogo queimar sem gasto imediato",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.16, albedo: -0.02, co2: +13, tempBody: +0.09, dissipation: -6, reserve: -7, budget: 0, popularity: -10 },
+                        profFeedback: "Não gastamos nada agora (R$ 0B), mas a fumaça escureceu o Albedo (-0.02), lançou +13 ppm de CO₂ e lotou hospitais (-10% Aprovação)!"
+                    }
+                ]
+            },
+            {
+                id: "em_apagao_termico",
+                sceneTheme: "grid",
+                leadWord: "PICO NA REDE ELÉTRICA!",
+                subtitle: "Às 14h30 de uma tarde muito quente, milhões de aparelhos de ar-condicionado ligados ao mesmo tempo aqueceram os cabos da rede elétrica por Efeito Joule (P = R · i²)! Como evitar o colapso de energia?",
+                photoUrl: "https://images.pexels.com/photos/236089/pexels-photo-236089.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Sobrecarga por Efeito Joule (P = R · i²) no Horário de Pico Solar",
+                profPrompt: "Decisão rápida em 30s! Quanto maior a corrente elétrica nos cabos quentes, maior a dissipação térmica por Efeito Joule (P = R · i²). Qual decisão vamos tomar?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Injetar energia de baterias e painéis solares distribuídos nas cidades",
+                        costText: "-R$11B",
+                        deltas: { tempGlobal: -0.05, albedo: 0, co2: -5, tempBody: -0.04, dissipation: +5, reserve: +4, budget: -11, popularity: +7 },
+                        profFeedback: "Excelente! A geração solar local no próprio telhado reduziu a corrente nos cabos de longa distância e evitou o apagão!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Desligar a energia dos bairros residenciais no meio da tarde quente sem gasto imediato",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.04, albedo: 0, co2: +4, tempBody: +0.12, dissipation: -7, reserve: -7, budget: 0, popularity: -12 },
+                        profFeedback: "Cortar a chave geral não teve custo imediato (R$ 0B), mas deixou famílias sem ventiladores e sem bombas d'água no calorão (-12% Aprovação)!"
+                    }
+                ]
+            },
+            {
+                id: "em_domo_calor",
+                sceneTheme: "drought",
+                leadWord: "ONDA DE CALOR 41°C!",
+                subtitle: "Uma massa de ar quente estacionou sobre o país fazendo os termômetros baterem 41°C na sombra! Como o ar está mais quente que a pele (36,8°C), o vento quente aquece o corpo. Qual protocolo acionar?",
+                photoUrl: "https://images.pexels.com/photos/60013/desert-drought-dehydrated-clay-soil-60013.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Inversão do Gradiente Térmico: Quando T_ar > T_corpo, Só o Suor Resfria!",
+                profPrompt: "Atenção aos 30 segundos! O calor flui do mais quente para o mais frio. Com o ar a 41°C, o corpo GANHA calor do ar, e o único jeito de manter 36,8°C é evaporando suor (Q = m · Lᵥ)!",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Abrir abrigos refrigerados por energia solar, distribuir água gelada e suspender aulas e obras ao sol",
+                        costText: "-R$11B",
+                        deltas: { tempGlobal: -0.03, albedo: 0, co2: -3, tempBody: -0.06, dissipation: +8, reserve: +7, budget: -11, popularity: +9 },
+                        profFeedback: "Salvou milhares de pessoas da insolação! Garantimos água para o suor evaporar e reduzimos a exposição ao calor extremo!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Ignorar o alerta meteorológico e manter atividades pesadas sob o sol de 41°C",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.05, albedo: 0, co2: +4, tempBody: +0.15, dissipation: -9, reserve: -9, budget: 0, popularity: -12 },
+                        profFeedback: "O governo economizou no curto prazo (R$ 0B), mas a exposição ao sol de 41°C causou desidratação severa (-9% Reserva) e febre térmica (+0.15°C)!"
+                    }
+                ]
+            },
+            {
+                id: "em_ultimato_onu",
+                sceneTheme: "city",
+                leadWord: "FUNDO VERDE DA ONU!",
+                subtitle: "A Conferência do Clima da ONU pede contrapartida imediata para liberar cooperação tecnológica de descarbonização, enquanto o lobby fóssil oferece pagamento imediato por novas licenças de carvão. Como decidir?",
+                photoUrl: "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Cooperação Climática Internacional vs. Licenças de Carvão no Curto Prazo",
+                profPrompt: "Decisão rápida (30s): investir a contrapartida no tratado climático ou embolsar taxas imediatas liberando mais queima fóssil?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Entrar com a contrapartida do acordo climático e expandir reflorestamento e energia solar",
+                        costText: "-R$9B",
+                        deltas: { tempGlobal: -0.09, albedo: +0.01, co2: -9, tempBody: -0.04, dissipation: +4, reserve: +5, budget: -9, popularity: +8 },
+                        profFeedback: "Ótima visão estratégica! Reduzimos -9 ppm de CO₂, ganhamos tecnologia limpa e protegemos nossos biomas!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Recusar o tratado da ONU e vender licenças extras de queima de carvão mineral",
+                        costText: "+R$8B",
+                        deltas: { tempGlobal: +0.15, albedo: -0.01, co2: +12, tempBody: +0.06, dissipation: -4, reserve: -4, budget: +8, popularity: -10 },
+                        profFeedback: "Arrecadamos +R$ 8B imediatos, mas o atraso ambiental aumentou as emissões em +12 ppm e derrubou a aprovação em -10%!"
+                    }
+                ]
+            },
+            {
+                id: "em_vazamento_metano",
+                sceneTheme: "ocean",
+                leadWord: "VAZAMENTO DE GÁS!",
+                subtitle: "Sensores ópticos detectaram um grande vazamento de gás metano (CH₄) em tubulações industriais! Se não for fechado e capturado rapidamente, vai reter muito calor infravermelho na atmosfera. O que fazer?",
+                photoUrl: "https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Contenção de Metano (CH₄) e Prevenção do Efeito Estufa Intenso",
+                profPrompt: "Você tem 30 segundos! O metano (CH₄) absorve fortemente a radiação infravermelha terrestre. Vamos enviar equipes agora ou deixar escapar?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Enviar equipes de vedação imediata e instalar válvulas de captura de gás",
+                        costText: "-R$10B",
+                        deltas: { tempGlobal: -0.06, albedo: 0, co2: -7, tempBody: -0.03, dissipation: +3, reserve: +3, budget: -10, popularity: +6 },
+                        profFeedback: "Vazamento estancado a tempo! Impedimos que o metano escapasse para a troposfera (-7 ppm equivalentes)!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Deixar o gás escapar na atmosfera para não gastar com parada e manutenção agora",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.18, albedo: -0.01, co2: +15, tempBody: +0.07, dissipation: -4, reserve: -4, budget: 0, popularity: -9 },
+                        profFeedback: "Não desembolsamos nada no ato (R$ 0B), mas o metano escapou (+15 ppm equivalentes) e acelerou o aquecimento global em +0.18°C!"
+                    }
+                ]
+            },
+            {
+                id: "em_descoberta_perovskita",
+                sceneTheme: "datacenter",
+                leadWord: "DESCOBERTA CIENTÍFICA!",
+                subtitle: "Jovens pesquisadores de universidades públicas brasileiras criaram um painel solar flexível de Perovskita muito mais barato e uma tinta branca super-refletiva! Como aproveitar essa descoberta?",
+                photoUrl: "https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Inovação Científica Brasileira: Células Solares de Perovskita e Super-Albedo",
+                profPrompt: "30 segundos para decidir! Financiamos a produção nacional nas escolas e casas ou vendemos a patente para fora por dinheiro rápido?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Financiar fábricas nacionais para instalar a novidade em escolas, hospitais e moradias",
+                        costText: "-R$10B",
+                        deltas: { tempGlobal: -0.12, albedo: +0.02, co2: -10, tempBody: -0.05, dissipation: +7, reserve: +6, budget: -10, popularity: +10 },
+                        profFeedback: "Orgulho da ciência nacional! Subimos o Albedo (+0.02), cortamos -10 ppm de CO₂ e deixamos escolas e casas muito mais frescas!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Cortar verba dos laboratórios e vender a patente nacional a preço de banana",
+                        costText: "+R$6B",
+                        deltas: { tempGlobal: +0.09, albedo: -0.01, co2: +7, tempBody: +0.05, dissipation: -3, reserve: -3, budget: +6, popularity: -9 },
+                        profFeedback: "Entraram +R$ 6B rápidos, mas desperdiçamos uma grande tecnologia limpa nacional e perdemos -9% de aprovação popular!"
+                    }
+                ]
+            },
+            {
+                id: "em_contaminacao_aquifero",
+                sceneTheme: "drought",
+                leadWord: "ALERTA NOS MANANCIAIS!",
+                subtitle: "A água mais quente das represas acelerou a multiplicação de algas que deixam a água com gosto ruim e toxinas, ameaçando o abastecimento das cidades! Qual providência tomar no saneamento?",
+                photoUrl: "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Temperatura da Água, Cinética Biológica e Tratamento Avançado com Ozônio Solar",
+                profPrompt: "Decisão de emergência (30s): temperaturas mais altas aceleram a proliferação de algas! Vamos instalar os filtros solares ou cortar a água dos bairros?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Instalar filtragem avançada movida a energia solar e reflorestar as margens da represa",
+                        costText: "-R$11B",
+                        deltas: { tempGlobal: -0.04, albedo: +0.01, co2: -4, tempBody: -0.05, dissipation: +6, reserve: +8, budget: -11, popularity: +8 },
+                        profFeedback: "Água limpa e fresca nas torneiras! Garantimos a hidratação da população (+8% Reserva) com eficiência energética!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Não instalar filtros novos e simplesmente fechar o registro de água dos bairros",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.04, albedo: 0, co2: +3, tempBody: +0.12, dissipation: -8, reserve: -10, budget: 0, popularity: -12 },
+                        profFeedback: "Fechar os registros teve custo zero no caixa imediato (R$ 0B), mas deixou a população sem água em pleno calorão (-10% Reserva e -12% Aprovação)!"
+                    }
+                ]
+            },
+            {
+                id: "em_ciclone_extratropical",
+                sceneTheme: "glacier",
+                leadWord: "TEMPESTADE COSTEIRA!",
+                subtitle: "O mar mais quente evaporou muita água para as nuvens; ao condensar lá no alto, esse vapor liberou tanto calor latente (Q = m · Lᵥ) que formou um ciclone forte no litoral! Como agir?",
+                photoUrl: "https://images.pexels.com/photos/76969/cold-front-warm-front-hurricane-felix-76969.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Calor Latente de Condensação nas Nuvens e Defesa Civil Preventiva",
+                profPrompt: "30 segundos! Quando o vapor d'água condensa nas nuvens, ele libera calor latente na atmosfera e alimenta tempestades! Mobilizamos a Defesa Civil agora?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Acionar Defesa Civil preventiva, abrigos com microrredes solares e drenagem natural",
+                        costText: "-R$12B",
+                        deltas: { tempGlobal: -0.04, albedo: +0.01, co2: -4, tempBody: -0.04, dissipation: +5, reserve: +6, budget: -12, popularity: +8 },
+                        profFeedback: "Prevenção salvou vidas! As microrredes solares mantiveram hospitais e abrigos funcionando (+8% Aprovação)!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Economizar no alerta preventivo e enviar apenas lonas básicas após a passagem do vento",
+                        costText: "-R$2B",
+                        deltas: { tempGlobal: +0.08, albedo: -0.01, co2: +6, tempBody: +0.10, dissipation: -6, reserve: -8, budget: -2, popularity: -12 },
+                        profFeedback: "Gastamos só -R$ 2B de imediato, mas a falta de prevenção deixou cidades sem água potável (-8% Reserva) e derrubou a aprovação (-12%)!"
+                    }
+                ]
+            },
+            {
+                id: "em_tartarugas_albedo_praias",
+                sceneTheme: "ocean",
+                leadWord: "MANCHA DE ÓLEO NA COSTA!",
+                subtitle: "Manchas escuras de óleo atingiram praias e manguezais! A camada escura diminui o Albedo (α) da água costeira, fazendo o mar absorver muito mais radiação solar e aquecer. Qual ação executar?",
+                photoUrl: "https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Albedo Costeiro, Limpeza Biotecnológica e Proteção da Biodiversidade",
+                profPrompt: "Emergência de 30 segundos! Manchas escuras reduzem o Albedo local e aquecem a superfície da água. Vamos limpar agora ou deixar o óleo lá?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Limpeza imediata com biorremediação, barreiras ecológicas e proteção de manguezais",
+                        costText: "-R$10B",
+                        deltas: { tempGlobal: -0.05, albedo: +0.01, co2: -5, tempBody: -0.04, dissipation: +4, reserve: +5, budget: -10, popularity: +8 },
+                        profFeedback: "Excelente! Restauramos o Albedo natural das praias e manguezais, protegendo o ecossistema e os pescadores!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Não gastar com limpeza costeira e deixar o óleo se espalhar sozinho no sol",
+                        costText: "R$0B",
+                        deltas: { tempGlobal: +0.12, albedo: -0.01, co2: +9, tempBody: +0.06, dissipation: -4, reserve: -5, budget: 0, popularity: -10 },
+                        profFeedback: "Custo imediato zero (R$ 0B), mas a mancha escura aqueceu a água costeira (-0.01 Albedo) e revoltou a população (-10% Aprovação)!"
+                    }
+                ]
+            },
+            {
+                id: "em_transporte_escolar_solar",
+                sceneTheme: "city",
+                leadWord: "FROTA ESCOLAR NO CALOR!",
+                subtitle: "Municípios do interior pedem ajuda urgente: ônibus escolares antigos a diesel estão superaquecendo no calor de 39°C, deixando estudantes na estrada sob sol forte! Como responder em 30 segundos?",
+                photoUrl: "https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=1100",
+                overlayTitle: "Renovação da Frota Escolar: Ônibus Elétricos Climatizados vs. Improviso a Diesel",
+                profPrompt: "30 segundos! Motores elétricos têm mais de 85% de eficiência energética e não lançam fumaça quente. Renovamos a frota ou fazemos só um remendo barato?",
+                choices: [
+                    {
+                        tier: "clean",
+                        label: "Lançar programa Caminho da Escola Elétrico & Solar com ar-condicionado e bebedouros",
+                        costText: "-R$11B",
+                        deltas: { tempGlobal: -0.07, albedo: +0.01, co2: -7, tempBody: -0.06, dissipation: +6, reserve: +6, budget: -11, popularity: +10 },
+                        profFeedback: "Sucesso absoluto entre os estudantes e famílias! Cortamos o diesel (-7 ppm) e garantimos conforto térmico (+10% Aprovação)!"
+                    },
+                    {
+                        tier: "predatory",
+                        label: "Gastar o mínimo mantendo os ônibus velhos a diesel sem ventilação rodando no sol",
+                        costText: "-R$1B",
+                        deltas: { tempGlobal: +0.11, albedo: -0.01, co2: +9, tempBody: +0.09, dissipation: -5, reserve: -5, budget: -1, popularity: -9 },
+                        profFeedback: "Gastamos apenas -R$ 1B no improviso imediato, mas a fumaça (+9 ppm CO₂) e o calor dentro dos ônibus prejudicaram a saúde dos estudantes!"
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. INICIALIZAÇÃO SEGURA E EMBARALHAMENTO (FISHER-YATES)
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildRandomizedDeck() {
+            const g1 = shuffleArray(SCENARIO_POOL.filter(s => s.momentGroup === 1)).slice(0, 3);
+            const g2 = shuffleArray(SCENARIO_POOL.filter(s => s.momentGroup === 2)).slice(0, 4);
+            const g3 = shuffleArray(SCENARIO_POOL.filter(s => s.momentGroup === 3)).slice(0, 3);
+            const combined = [...g1, ...g2, ...g3];
+            return combined.map((sc, idx) => ({
+                ...sc,
+                cycleNumber: idx + 1,
+                choices: shuffleArray(sc.choices)
+            }));
+        }
+
+        function setDifficulty(level) {
+            currentDifficulty = level;
+            syncDifficultyHeaderUI();
+            syncStartScreenDifficultyUI();
+            resetSimulation(false);
+        }
+
+        function selectStartDifficulty(level) {
+            currentDifficulty = level;
+            syncDifficultyHeaderUI();
+            syncStartScreenDifficultyUI();
+            initGame(true);
+        }
+
+        function syncStartScreenDifficultyUI() {
+            const bEasy = document.getElementById('start-diff-easy');
+            const bMed  = document.getElementById('start-diff-med');
+            const bHard = document.getElementById('start-diff-hard');
+            if (!bEasy || !bMed || !bHard) return;
+
+            const off = "px-2.5 py-1 rounded text-xs font-bold text-slate-400 hover:text-white bg-[#0b150e] border border-slate-700 transition";
+            bEasy.className = currentDifficulty === 'easy'
+                ? "px-2.5 py-1 rounded text-xs font-bold bg-emerald-900 text-emerald-200 border border-emerald-400 shadow"
+                : off;
+            bMed.className = currentDifficulty === 'med'
+                ? "px-2.5 py-1 rounded text-xs font-bold bg-amber-900 text-amber-200 border border-amber-400 shadow"
+                : off;
+            bHard.className = currentDifficulty === 'hard'
+                ? "px-2.5 py-1 rounded text-xs font-bold bg-rose-950 text-rose-200 border border-rose-400 shadow"
+                : off;
+        }
+
+        function startGameFromWelcome() {
+            const nameInput = document.getElementById('student-name-input');
+            if (nameInput && nameInput.value.trim()) {
+                updateStudentNameState(nameInput.value.trim());
+            } else {
+                syncStudentNameUI();
+            }
+            welcomeScreenOpen = false;
+            const modal = document.getElementById('modal-start-screen');
+            if (modal) modal.classList.add('hidden');
+            isPaused = false;
+            syncPauseUI();
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(onTimerTick, 1000);
+        }
+
+        function updateStudentNameState(val) {
+            currentStudentName = (val || '').trim();
+            try {
+                localStorage.setItem('dois_sistemas_student_name', currentStudentName);
+            } catch (e) {}
+            syncStudentNameUI();
+        }
+
+        function syncStudentNameUI() {
+            const displayName = currentStudentName || "Estudante / Equipe";
+            const hudEl = document.getElementById('hud-student-name');
+            if (hudEl) hudEl.innerText = displayName;
+            const endBadgeEl = document.getElementById('end-student-badge');
+            if (endBadgeEl) endBadgeEl.innerText = `👤 Estudante: ${displayName}`;
+        }
+
+        function syncDifficultyHeaderUI() {
+            const btnEasy = document.getElementById('diff-btn-easy');
+            const btnMed  = document.getElementById('diff-btn-med');
+            const btnHard = document.getElementById('diff-btn-hard');
+            if (!btnEasy || !btnMed || !btnHard) return;
+
+            const baseInactive = "px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide text-slate-400 hover:text-white transition";
+            btnEasy.className = currentDifficulty === 'easy'
+                ? "px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide bg-emerald-900/80 text-emerald-300 border border-emerald-500/70 shadow"
+                : baseInactive;
+            btnMed.className = currentDifficulty === 'med'
+                ? "px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide bg-amber-900/70 text-amber-200 border border-amber-500/70 shadow"
+                : baseInactive;
+            btnHard.className = currentDifficulty === 'hard'
+                ? "px-2.5 py-0.5 rounded text-xs sm:text-sm font-bold tracking-wide bg-rose-950/90 text-rose-400 border border-rose-500/70 shadow"
+                : baseInactive;
+        }
+
+        let gameInitializedOnce = false;
+        function initGame(keepWelcomeState = false) {
+            try {
+                const cfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+                state = {
+                    budget: cfg.initialBudget,
+                    popularity: cfg.initialPop,
+                    tempGlobal: 15.05,
+                    albedo: 0.30,
+                    co2: 418,
+                    tempBody: 36.80,
+                    dissipation: 74,
+                    reserve: 82,
+                    taxPolicy: 'med',
+                    cleanTechCount: 0,
+                    extraCleanBonus: 0,
+                    goodDecisionStreak: 0,
+                    badDecisionStreak: 0
+                };
+
+                activeDeck = buildRandomizedDeck();
+                usedEmergencyIds = [];
+                usedRandomShockIds = [];
+                lastSpecialEventRound = -99;
+                totalSpecialEventsCount = 0;
+                currentRoundIndex = 0;
+                isEmergencyActive = false;
+                emergencyAlreadyTriggeredInCycle = false;
+                decreeUsedThisCycle = false;
+                pendingNextCycleFeedback = null;
+                decisionLog = [];
+
+                renderPhotorealAvatarFallbackCanvas();
+                try {
+                    const savedPhoto = localStorage.getItem('prof_gabriel_real_photo_v2') || localStorage.getItem('prof_gabriel_real_photo');
+                    if (savedPhoto) applyCustomAvatar(savedPhoto);
+                    const savedStudent = localStorage.getItem('dois_sistemas_student_name');
+                    if (savedStudent && !currentStudentName) {
+                        currentStudentName = savedStudent;
+                        const nameInput = document.getElementById('student-name-input');
+                        if (nameInput) nameInput.value = savedStudent;
+                    }
+                } catch (e) {}
+
+                syncStudentNameUI();
+                syncDifficultyHeaderUI();
+                syncStartScreenDifficultyUI();
+                setTaxPolicy('med', true);
+                loadCycleStage(0, false);
+                initStartScreenQRCode();
+
+                if (welcomeScreenOpen) {
+                    isPaused = true;
+                    syncPauseUI();
+                }
+                gameInitializedOnce = true;
+            } catch (err) {
+                console.error("Erro ao iniciar jogo:", err);
+            }
+        }
+
+        // =========================================================================
+        // 5.A CARREGAMENTO DE CADA CICLO REGULAR (90s) OU EMERGÊNCIA (30s)
+        // =========================================================================
+        function loadCycleStage(idx, isEmergency = false) {
+            currentRoundIndex = idx;
+            isEmergencyActive = isEmergency;
+
+            const cfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+            const frameContainer = document.getElementById('photo-frame-container');
+            const titleEl = document.getElementById('cycle-header-title');
+            const subEl = document.getElementById('cycle-subtitle-desc');
+            const photoEl = document.getElementById('scenario-main-photo');
+            const badgeTag = document.getElementById('photo-badge-tag');
+            const overlayTitle = document.getElementById('photo-overlay-title');
+            const freireBadge = document.getElementById('freire-moment-badge');
+            const footerCounter = document.getElementById('cycle-counter-footer');
+
+            if (!isEmergency) {
+                decreeUsedThisCycle = false;
+                syncDecreeButtonsUI();
+
+                const sc = activeDeck[idx];
+                sc.choices = calibrateChoicesForRealismAndDifficulty(sc.choices, idx, false);
+
+                if (frameContainer) frameContainer.classList.remove('emergency-photo-frame');
+                if (titleEl) {
+                    titleEl.className = "text-xl sm:text-2xl lg:text-[25px] font-bold tracking-wide text-white uppercase drop-shadow";
+                    titleEl.innerText = `CICLO ${idx + 1} DE ${TOTAL_ROUNDS} - ${sc.freireTitle}`;
+                }
+                if (subEl) {
+                    subEl.innerHTML = `<strong class="text-emerald-400">${sc.leadWord}</strong> ${sc.subtitle}`;
+                }
+
+                renderPhotorealisticSceneOnCanvas(sc.sceneTheme, sc.overlayTitle);
+                if (photoEl) {
+                    photoEl.style.opacity = '0';
+                    photoEl.src = sc.photoUrl;
+                }
+
+                if (badgeTag) {
+                    badgeTag.className = "text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-black/75 text-emerald-300 border border-emerald-600/50";
+                    badgeTag.innerText = `Ciclo ${idx + 1} de ${TOTAL_ROUNDS} • ${sc.freireTitle}`;
+                }
+                if (overlayTitle) overlayTitle.innerText = sc.overlayTitle;
+                if (freireBadge) {
+                    freireBadge.className = "text-[10px] font-mono-tech uppercase tracking-wider text-emerald-400/90 font-semibold";
+                    freireBadge.innerText = `${sc.momentGroup}º MOMENTO: ${sc.freireTitle}`;
+                }
+                if (footerCounter) footerCounter.innerText = `Ciclo ${idx + 1} / ${TOTAL_ROUNDS}`;
+
+                setProfessorTerminalText(sc.profPrompt, false);
+                renderDecisionButtons(sc.choices);
+                timeLeft = cfg.normalTime;
+            } else {
+                const availEm = EMERGENCY_POOL.filter(e => !usedEmergencyIds.includes(e.id));
+                const pickedEm = availEm.length > 0
+                    ? availEm[Math.floor(Math.random() * availEm.length)]
+                    : EMERGENCY_POOL[Math.floor(Math.random() * EMERGENCY_POOL.length)];
+
+                usedEmergencyIds.push(pickedEm.id);
+                currentEmergencyObj = {
+                    ...pickedEm,
+                    activeChoices: calibrateChoicesForRealismAndDifficulty(shuffleArray(pickedEm.choices), idx, true)
+                };
+
+                if (frameContainer) frameContainer.classList.add('emergency-photo-frame');
+                if (titleEl) {
+                    titleEl.className = "text-xl sm:text-2xl lg:text-[25px] font-extrabold tracking-wide text-rose-400 uppercase drop-shadow animate-pulse";
+                    titleEl.innerText = `CICLO ${idx + 1} - EVENTO DE EMERGÊNCIA (30s)`;
+                }
+                if (subEl) {
+                    subEl.innerHTML = `<strong class="text-rose-400">${currentEmergencyObj.leadWord}</strong> ${currentEmergencyObj.subtitle}`;
+                }
+
+                renderPhotorealisticSceneOnCanvas(currentEmergencyObj.sceneTheme, currentEmergencyObj.overlayTitle);
+                if (photoEl) {
+                    photoEl.style.opacity = '0';
+                    photoEl.src = currentEmergencyObj.photoUrl;
+                }
+
+                if (badgeTag) {
+                    badgeTag.className = "text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded bg-rose-950/90 text-rose-300 border border-rose-500";
+                    badgeTag.innerText = `🚨 EMERGÊNCIA SÚBITA • DECISÃO EM 30 SEGUNDOS`;
+                }
+                if (overlayTitle) overlayTitle.innerText = currentEmergencyObj.overlayTitle;
+                if (freireBadge) {
+                    freireBadge.className = "text-[10px] font-mono-tech uppercase tracking-wider text-rose-400 font-bold";
+                    freireBadge.innerText = `🚨 ALERTA DE EMERGÊNCIA TERMODINÂMICA`;
+                }
+                if (footerCounter) footerCounter.innerText = `Emergência (Ciclo ${idx + 1} / ${TOTAL_ROUNDS})`;
+
+                setProfessorTerminalText(currentEmergencyObj.profPrompt, true);
+                renderDecisionButtons(currentEmergencyObj.activeChoices);
+                timeLeft = cfg.emergencyTime;
+            }
+
+            syncTimerUI();
+            updateAllHUD();
+
+            if (timerInterval) clearInterval(timerInterval);
+            if (!welcomeScreenOpen) {
+                isPaused = false;
+                syncPauseUI();
+                timerInterval = setInterval(onTimerTick, 1000);
+            }
+        }
+
+        // =========================================================================
+        // 5.B CALIBRAGEM REALISTA DE CUSTOS ELEVADOS E IMPACTO NA APROVAÇÃO POPULAR
+        //     SUSTENTÁVEIS AGRADAM (+), INTERMEDIÁRIAS SÃO NEUTRAS (0), NÃO SUSTENTÁVEIS DESAGRADAM (-)
+        // =========================================================================
+        function calibrateChoicesForRealismAndDifficulty(choicesArray, cycleIdx, isEmergency) {
+            const cfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+            return choicesArray.map((ch) => {
+                if (ch._calibrated) return ch;
+                const copy = JSON.parse(JSON.stringify(ch));
+                copy._calibrated = true;
+
+                if (copy.tier === 'clean') {
+                    // Decisões sustentáveis agradam a população (+Aprovação) e exigem investimento inicial (-R$ 20B a -R$ 34B)
+                    copy.deltas.popularity = Math.max(5, Math.abs(copy.deltas.popularity || 7));
+                    const baseCleanCost = Math.abs(copy.deltas.budget || 12);
+                    const scaledCost = -Math.round((baseCleanCost + 9) * cfg.costMultiplier);
+                    copy.deltas.budget = scaledCost;
+                    copy.costText = `-R$${Math.abs(scaledCost)}B`;
+                } else if (copy.tier === 'neutral') {
+                    // Decisões intermediárias nem agradam nem desagradam a população (0% de impacto na Aprovação)
+                    copy.deltas.popularity = 0;
+                    const baseNeutralCost = Math.abs(copy.deltas.budget || 4);
+                    const scaledNeutral = copy.deltas.budget < 0 ? -Math.round((baseNeutralCost + 3) * cfg.costMultiplier) : copy.deltas.budget;
+                    copy.deltas.budget = scaledNeutral;
+                    copy.costText = scaledNeutral < 0 ? `-R$${Math.abs(scaledNeutral)}B` : (scaledNeutral > 0 ? `+R$${scaledNeutral}B` : 'R$0B');
+                    copy.deltas.tempGlobal = +(copy.deltas.tempGlobal + 0.04).toFixed(2);
+                    copy.deltas.co2 += 3;
+                } else if (copy.tier === 'predatory') {
+                    // Decisões não sustentáveis desagradam a população (-Aprovação)
+                    copy.deltas.popularity = -Math.max(8, Math.abs(copy.deltas.popularity || 10));
+                    if (copy.deltas.budget < 0) {
+                        copy.deltas.budget = 0;
+                        copy.costText = "R$0B";
+                    }
+                    copy.deltas.tempGlobal = +(copy.deltas.tempGlobal + 0.05).toFixed(2);
+                    copy.deltas.co2 += 4;
+                    copy.deltas.reserve -= 3;
+                }
+                return copy;
+            });
+        }
+
+        function setProfessorTerminalText(text, isUrgent = false) {
+            const box = document.getElementById('prof-terminal-text');
+            if (!box) return;
+            const prefixColor = isUrgent ? "text-amber-400" : "text-[#4ade80]";
+            box.innerHTML = `<span class="${prefixColor} font-bold">Professor Gabriel:</span> ${text}`;
+        }
+
+        // =========================================================================
+        // 6. TERMORREGULAÇÃO HUMANA REALISTA (HOMEOSTASE 36.8°C) + INCENTIVO LIMPO
+        // =========================================================================
+        function applyRealisticBodyThermoregulation(rawBodyDelta, tier, reserveAfter) {
+            let currentT = state.tempBody;
+
+            if (rawBodyDelta <= 0 || tier === 'clean') {
+                if (currentT > 36.82) {
+                    const recovery = Math.min(currentT - 36.80, Math.max(0.05, Math.abs(rawBodyDelta) * 0.9));
+                    currentT -= recovery;
+                } else if (currentT < 36.75) {
+                    currentT += 0.04;
+                } else {
+                    currentT = 36.80;
+                }
+            } else {
+                const hydrationFactor = reserveAfter < 60 ? 1.25 : 0.75;
+                const stressRise = Math.min(0.16, rawBodyDelta * hydrationFactor);
+                currentT += stressRise;
+            }
+
+            if (reserveAfter >= 65 && state.tempGlobal <= 15.8 && currentT > 36.85) {
+                currentT -= 0.03;
+            }
+
+            return +Math.max(36.65, Math.min(39.20, currentT)).toFixed(2);
+        }
+
+        function buildDetailedSectorExplanation(scenarioTitle, chosen) {
+            const d = chosen.deltas;
+            const tierLabel = chosen.tier === 'clean'
+                ? '🌱 Tecnologia Limpa & Sustentável'
+                : (chosen.tier === 'neutral' ? '⚖️ Medida Intermediária / Paliativa' : '🏭 Atitude Poluente / Curto Prazo');
+
+            let climateExp = "";
+            if (d.co2 < 0) {
+                climateExp = `Reduziu os Gases de Efeito Estufa em ${d.co2} ppm e alterou a Temp. Global em ${d.tempGlobal > 0 ? '+' : ''}${d.tempGlobal.toFixed(2)}°C (Albedo ${d.albedo >= 0 ? '+' : ''}${d.albedo.toFixed(2)}), facilitando a saída de radiação infravermelha (P = ε · σ · A · T⁴) para o espaço.`;
+            } else if (d.co2 > 0) {
+                climateExp = `Aumentou a concentração de GEE em +${d.co2} ppm e elevou a Temp. Global em +${d.tempGlobal.toFixed(2)}°C, retendo mais calor na troposfera.`;
+            } else {
+                climateExp = `Manteve o balanço radiativo praticamente neutro neste ciclo (${d.tempGlobal.toFixed(2)}°C).`;
+            }
+
+            let physExp = "";
+            if (chosen.tier === 'clean' || d.reserve > 0) {
+                physExp = `Protegeu a homeostase humana em torno de 36,8°C e fortaleceu a Hidratação/Metabolismo (${d.reserve >= 0 ? '+' : ''}${d.reserve}%), garantindo água para o suor evaporar (Q = m · Lᵥ) sem estresse térmico.`;
+            } else {
+                physExp = `Reduziu a reserva hídrica (${d.reserve}%) e dificultou a perda de calor do corpo por evaporação e convecção, gerando sobrecarga térmica (+${Math.max(0.03, d.tempBody).toFixed(2)}°C).`;
+            }
+
+            let econExp = "";
+            if (chosen.tier === 'clean') {
+                econExp = `Investimento imediato de ${chosen.costText} que ativou +R$ 3,5 Bi/ciclo permanentes em Dividendo de Energia Limpa (energia mais barata e menos gastos hospitalares no SUS).`;
+            } else if (d.budget > 0) {
+                econExp = `Gerou entrada imediata de ${chosen.costText} no caixa, mas criou custos ocultos de saúde pública e perdas por ineficiência energética nos ciclos seguintes.`;
+            } else if (d.budget === 0) {
+                econExp = `Teve custo imediato zero (${chosen.costText}) por omissão ou corte de serviço, mas transferiu prejuízos térmicos, ambientais e hospitalares para os ciclos seguintes.`;
+            } else {
+                econExp = `Gasto imediato de ${chosen.costText} aos cofres públicos em medidas paliativas sem gerar dividendo permanente de inovação limpa.`;
+            }
+
+            let socExp = "";
+            if (chosen.tier === 'clean') {
+                socExp = `Agradou a população (+${d.popularity}% de Aprovação) ao promover conforto térmico, saúde coletiva e qualidade de vida sustentável.`;
+            } else if (chosen.tier === 'neutral') {
+                socExp = `Manteve a opinião pública neutra (0% na Aprovação), adotando apenas medidas paliativas sem resolver o problema estrutural.`;
+            } else {
+                socExp = `Desagradou a população (${d.popularity}% de Aprovação) ao agravar a poluição atmosférica, a falta de água e o desconforto térmico nas cidades.`;
+            }
+
+            return {
+                tier: chosen.tier,
+                tierLabel,
+                climateExp,
+                physExp,
+                econExp,
+                socExp,
+                profSummary: chosen.profFeedback
+            };
+        }
+
+        function canTriggerAnyRandomEventNow() {
+            // No máximo 3 eventos aleatórios (com ou sem opções) por partida
+            if (totalSpecialEventsCount >= 3) return false;
+            // Pelo menos 3 rodadas de intervalo desde o último evento aleatório
+            if (lastSpecialEventRound !== -99 && (currentRoundIndex - lastSpecialEventRound) < 3) return false;
+            // Evita disparar no último ciclo encerrado
+            if (currentRoundIndex >= TOTAL_ROUNDS - 1) return false;
+            return true;
+        }
+
+        function handleOptionClick(choiceIdx) {
+            try {
+                if (timerInterval) clearInterval(timerInterval);
+
+                const cfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+                const taxCfg = TAX_CONFIG[state.taxPolicy] || TAX_CONFIG.med;
+
+                const currentScenarioObj = !isEmergencyActive ? activeDeck[currentRoundIndex] : currentEmergencyObj;
+                const choicesList = !isEmergencyActive ? currentScenarioObj.choices : (currentEmergencyObj.activeChoices || currentEmergencyObj.choices);
+                const chosen = choicesList[choiceIdx];
+
+                if (chosen.tier === 'clean') {
+                    state.cleanTechCount++;
+                    state.goodDecisionStreak = (state.goodDecisionStreak || 0) + 1;
+                    state.badDecisionStreak = Math.max(0, state.badDecisionStreak - 1);
+                } else if (chosen.tier === 'predatory') {
+                    state.badDecisionStreak++;
+                    state.goodDecisionStreak = 0;
+                } else {
+                    state.goodDecisionStreak = 0;
+                }
+
+                const cleanTechDividend = +((state.cleanTechCount * 3.5) + (state.extraCleanBonus || 0)).toFixed(1);
+
+                if (!isEmergencyActive) {
+                    // Soma o efeito da Alíquota de Tributos com a reação da população à escolha (sustentável +, intermediária 0, não sustentável -)
+                    state.budget = +(state.budget + taxCfg.revenue + cleanTechDividend + chosen.deltas.budget).toFixed(1);
+                    state.popularity = Math.round(state.popularity + taxCfg.popDelta + chosen.deltas.popularity);
+                    state.co2 = Math.round(state.co2 + taxCfg.co2Delta + chosen.deltas.co2);
+                    state.tempGlobal = +(state.tempGlobal + chosen.deltas.tempGlobal + cfg.entropyDriftTG).toFixed(2);
+                    state.albedo = +(state.albedo + chosen.deltas.albedo).toFixed(2);
+                    state.dissipation = Math.round(state.dissipation + chosen.deltas.dissipation);
+                    state.reserve = Math.round(state.reserve + chosen.deltas.reserve + cfg.entropyDriftRes);
+                    state.tempBody = applyRealisticBodyThermoregulation(chosen.deltas.tempBody, chosen.tier, state.reserve);
+                } else {
+                    // Nas emergências de 2 opções, a atitude sustentável agrada (+) e a não sustentável desagrada (-)
+                    state.budget = +(state.budget + (cleanTechDividend * 0.5) + chosen.deltas.budget).toFixed(1);
+                    state.popularity = Math.round(state.popularity + chosen.deltas.popularity);
+                    state.co2 = Math.round(state.co2 + chosen.deltas.co2);
+                    state.tempGlobal = +(state.tempGlobal + chosen.deltas.tempGlobal).toFixed(2);
+                    state.albedo = +(state.albedo + chosen.deltas.albedo).toFixed(2);
+                    state.dissipation = Math.round(state.dissipation + (chosen.deltas.dissipation || 0));
+                    state.reserve = Math.round(state.reserve + chosen.deltas.reserve);
+                    state.tempBody = applyRealisticBodyThermoregulation(chosen.deltas.tempBody, chosen.tier, state.reserve);
+                }
+
+                const couplingNote = applyNonLinearThermodynamicCoupling();
+                clampMetrics();
+                updateAllHUD();
+
+                const sectorDetails = buildDetailedSectorExplanation(currentScenarioObj.overlayTitle, chosen);
+
+                decisionLog.push({
+                    cycle: !isEmergencyActive ? `Ciclo ${currentRoundIndex + 1}` : `Emergência C${currentRoundIndex + 1}`,
+                    scenarioTitle: currentScenarioObj.overlayTitle,
+                    title: chosen.label,
+                    cost: chosen.costText,
+                    tempG: state.tempGlobal.toFixed(2),
+                    tempB: state.tempBody.toFixed(2),
+                    budget: state.budget.toFixed(1),
+                    pop: state.popularity,
+                    reserve: state.reserve,
+                    co2: state.co2,
+                    ...sectorDetails
+                });
+
+                const failReason = checkBifurcationFailure();
+                if (failReason) {
+                    showFinalReport(false, failReason);
+                    return;
+                }
+
+                // Verifica se pode ocorrer um evento aleatório (respeitando >= 3 rodadas de intervalo e máx 3 na partida)
+                if (!isEmergencyActive && !emergencyAlreadyTriggeredInCycle && canTriggerAnyRandomEventNow()) {
+                    const streakActive = (state.goodDecisionStreak >= 2 || state.badDecisionStreak >= 2);
+                    if (streakActive && shouldTriggerRandomShock()) {
+                        lastSpecialEventRound = currentRoundIndex;
+                        totalSpecialEventsCount++;
+                        triggerRandomShockModal(chosen.profFeedback, couplingNote);
+                        return;
+                    } else if (Math.random() < cfg.eventProb) {
+                        emergencyAlreadyTriggeredInCycle = true;
+                        lastSpecialEventRound = currentRoundIndex;
+                        totalSpecialEventsCount++;
+                        loadCycleStage(currentRoundIndex, true);
+                        return;
+                    } else if (shouldTriggerRandomShock()) {
+                        lastSpecialEventRound = currentRoundIndex;
+                        totalSpecialEventsCount++;
+                        triggerRandomShockModal(chosen.profFeedback, couplingNote);
+                        return;
+                    }
+                }
+
+                advanceToNextCycle(chosen.profFeedback, couplingNote);
+            } catch (err) {
+                console.error("Erro ao processar escolha:", err);
+            }
+        }
+
+        function shouldTriggerRandomShock() {
+            if (!canTriggerAnyRandomEventNow()) return false;
+            const cfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+
+            let prob = cfg.randomShockBaseProb;
+            if (state.goodDecisionStreak >= 2) prob += 0.42;
+            if (state.badDecisionStreak >= 2)  prob += 0.48;
+
+            return Math.random() < prob;
+        }
+
+        function triggerRandomShockModal(prevFeedback, couplingNote) {
+            if (timerInterval) clearInterval(timerInterval);
+            isPaused = true;
+            syncPauseUI();
+
+            const avail = RANDOM_SHOCK_POOL.filter(s => !usedRandomShockIds.includes(s.id));
+            const shock = avail.length > 0
+                ? avail[Math.floor(Math.random() * avail.length)]
+                : RANDOM_SHOCK_POOL[Math.floor(Math.random() * RANDOM_SHOCK_POOL.length)];
+            usedRandomShockIds.push(shock.id);
+
+            const reasonBadge = state.badDecisionStreak >= 2
+                ? "⚠️ EVENTO ALEATÓRIO! • PUNIÇÃO POR AGRAVAMENTO ENTRÓPICO (DECISÕES POLUENTES EM SEQUÊNCIA)"
+                : (state.goodDecisionStreak >= 2
+                    ? "⚠️ EVENTO ALEATÓRIO! • TESTE DE RESILIÊNCIA EXTERNA (CHOQUE CLIMÁTICO GLOBAL)"
+                    : "⚠️ EVENTO ALEATÓRIO! • IMPACTO AMBIENTAL EXTERNO INEVITÁVEL");
+
+            if (state.goodDecisionStreak >= 2) state.goodDecisionStreak = 0;
+
+            state.tempGlobal = +(state.tempGlobal + shock.deltas.tempGlobal).toFixed(2);
+            state.albedo = +(state.albedo + shock.deltas.albedo).toFixed(2);
+            state.co2 = Math.round(state.co2 + shock.deltas.co2);
+            state.reserve = Math.round(state.reserve + shock.deltas.reserve);
+            state.budget = +(state.budget + shock.deltas.budget).toFixed(1);
+            state.tempBody = applyRealisticBodyThermoregulation(shock.deltas.tempBody, 'predatory', state.reserve);
+
+            clampMetrics();
+            updateAllHUD();
+
+            decisionLog.push({
+                cycle: `⚠️ Evento Aleatório (Após Ciclo ${currentRoundIndex + 1})`,
+                scenarioTitle: shock.title,
+                title: "Impacto Ambiental Externo Inevitável (Sem Opções de Escolha)",
+                cost: `${shock.deltas.budget}B`,
+                tempG: state.tempGlobal.toFixed(2),
+                tempB: state.tempBody.toFixed(2),
+                budget: state.budget.toFixed(1),
+                pop: state.popularity,
+                reserve: state.reserve,
+                co2: state.co2,
+                tier: "predatory",
+                tierLabel: "🌪️ Evento Climático Externo",
+                climateExp: `${shock.desc} Impacto: Temp. Global ${shock.deltas.tempGlobal >= 0 ? '+' : ''}${shock.deltas.tempGlobal}°C | GEE +${shock.deltas.co2} ppm.`,
+                physExp: `${shock.physics} Impacto: Hidratação ${shock.deltas.reserve}% e sobrecarga térmica de +${shock.deltas.tempBody}°C.`,
+                econExp: `Custo emergencial inevitável de R$ ${Math.abs(shock.deltas.budget)} Bi em reparos e socorro público.`,
+                socExp: `Impacto severo na infraestrutura e no bem-estar térmico da população.`,
+                profSummary: `Choque externo (${shock.title}) exigiu uso ativo dos comandos de gabinete.`
+            });
+
+            document.getElementById('rand-ev-trigger-badge').innerText = reasonBadge;
+            document.getElementById('rand-ev-title').innerText = shock.title;
+            document.getElementById('rand-ev-desc').innerText = shock.desc;
+            document.getElementById('rand-ev-physics').innerText = shock.physics;
+
+            const penBox = document.getElementById('rand-ev-penalties');
+            penBox.innerHTML = `
+                <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200">
+                    <span class="text-[10px] text-rose-300 block">ORÇAMENTO PÚBLICO</span>
+                    <strong class="text-sm">${shock.deltas.budget} Bi</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200">
+                    <span class="text-[10px] text-rose-300 block">TEMPERATURA GLOBAL</span>
+                    <strong class="text-sm">${shock.deltas.tempGlobal >= 0 ? '+' : ''}${shock.deltas.tempGlobal}°C</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200">
+                    <span class="text-[10px] text-rose-300 block">EMISSÕES DE GEE</span>
+                    <strong class="text-sm">+${shock.deltas.co2} ppm</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-rose-200">
+                    <span class="text-[10px] text-rose-300 block">CORPO &amp; ÁGUA</span>
+                    <strong class="text-sm">+${shock.deltas.tempBody}°C | ${shock.deltas.reserve}% Água</strong>
+                </div>
+            `;
+
+            pendingNextCycleFeedback = {
+                prevFeedback: `${prevFeedback} [⚠️ Alerta Externo: ${shock.title} causou ${shock.deltas.budget}B no caixa e ${shock.deltas.reserve}% na Reserva!]`,
+                couplingNote
+            };
+
+            document.getElementById('modal-random-event').classList.remove('hidden');
+        }
+
+        function acknowledgeRandomEvent() {
+            document.getElementById('modal-random-event').classList.add('hidden');
+            const failReason = checkBifurcationFailure();
+            if (failReason) {
+                showFinalReport(false, failReason);
+                return;
+            }
+            const fb = pendingNextCycleFeedback ? pendingNextCycleFeedback.prevFeedback : "";
+            const cn = pendingNextCycleFeedback ? pendingNextCycleFeedback.couplingNote : "";
+            pendingNextCycleFeedback = null;
+            advanceToNextCycle(fb, cn);
+        }
+
+        function advanceToNextCycle(prevFeedback = "", couplingNote = "") {
+            emergencyAlreadyTriggeredInCycle = false;
+            if (currentRoundIndex + 1 < TOTAL_ROUNDS) {
+                loadCycleStage(currentRoundIndex + 1, false);
+                if (prevFeedback) {
+                    const nextPrompt = activeDeck[currentRoundIndex].profPrompt;
+                    setProfessorTerminalText(`<span class="text-emerald-300">[Ciclo Anterior: ${prevFeedback} ${couplingNote}]</span><br>${nextPrompt}`);
+                }
+            } else {
+                showFinalReport(true, "");
+            }
+        }
+
+        function applyNonLinearThermodynamicCoupling() {
+            let notes = [];
+
+            if (state.co2 > 455) {
+                const extraT = +((state.co2 - 455) * 0.004).toFixed(2);
+                state.tempGlobal = +(state.tempGlobal + Math.max(0.03, extraT)).toFixed(2);
+                notes.push(`[Efeito Estufa > 455 ppm: +${Math.max(0.03, extraT).toFixed(2)}°C Global]`);
+            }
+
+            if (state.tempGlobal > 16.1) {
+                const bodyPenalty = +Math.min(0.10, (state.tempGlobal - 16.1) * 0.18 + 0.04).toFixed(2);
+                state.tempBody = +(state.tempBody + bodyPenalty).toFixed(2);
+                state.reserve -= 3;
+                state.budget = +(state.budget - 6).toFixed(1);
+                notes.push(`[⚠️ Calor Global > 16.1°C sobrecarregou o SUS: +${bodyPenalty}°C no corpo e -R$6B!]`);
+            }
+
+            const pill = document.getElementById('coupling-alert-pill');
+            if (pill) {
+                if (state.tempGlobal > 16.0 || state.badDecisionStreak >= 2) pill.classList.remove('hidden');
+                else pill.classList.add('hidden');
+            }
+
+            return notes.join(' ');
+        }
+
+        function clampMetrics() {
+            state.albedo = Math.max(0.20, Math.min(0.40, state.albedo));
+            state.dissipation = Math.max(15, Math.min(100, state.dissipation));
+            state.reserve = Math.max(5, Math.min(100, state.reserve));
+            state.popularity = Math.max(5, Math.min(100, state.popularity));
+            state.tempBody = Math.max(36.65, Math.min(39.0, state.tempBody));
+        }
+
+        // =========================================================================
+        // 7. CRONÔMETRO (90s NAS QUESTÕES DE 3 OPÇÕES / 30s NAS EMERGÊNCIAS DE 2 OPÇÕES)
+        // =========================================================================
+        function onTimerTick() {
+            if (isPaused) return;
+            timeLeft--;
+            syncTimerUI();
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                handleTimeoutOmission();
+            }
+        }
+
+        function syncTimerUI() {
+            const el = document.getElementById('timer-giant-text');
+            const sub = document.getElementById('timer-mmss-sub');
+            if (!el) return;
+            const t = Math.max(0, timeLeft);
+            el.innerText = t < 10 ? `0${t}s` : `${t}s`;
+
+            if (sub) {
+                const mins = Math.floor(t / 60);
+                const secs = t % 60;
+                sub.innerText = `0${mins}:${secs < 10 ? '0' + secs : secs}`;
+            }
+
+            if (t <= 8) {
+                el.className = "text-4xl sm:text-5xl font-extrabold text-[#ff2e2e] tracking-tighter animate-ping";
+            } else {
+                el.className = "text-4xl sm:text-5xl font-extrabold text-[#ef4444] tracking-tighter drop-shadow-[0_0_12px_rgba(239,68,68,0.45)]";
+            }
+        }
+
+        function handleTimeoutOmission() {
+            const timeoutSecs = isEmergencyActive ? 30 : 90;
+            state.badDecisionStreak++;
+            state.tempGlobal = +(state.tempGlobal + 0.12).toFixed(2);
+            state.co2 += 8;
+            state.tempBody = +(state.tempBody + 0.08).toFixed(2);
+            state.reserve -= 5;
+            state.popularity -= 6;
+            clampMetrics();
+            updateAllHUD();
+
+            decisionLog.push({
+                cycle: !isEmergencyActive ? `Ciclo ${currentRoundIndex + 1} (Tempo Esgotado)` : `Emergência C${currentRoundIndex + 1} (Tempo Esgotado)`,
+                scenarioTitle: `Omissão por Tempo Esgotado (${timeoutSecs}s)`,
+                title: `Nenhuma decisão foi tomada dentro de ${timeoutSecs} segundos`,
+                cost: "R$0B",
+                tempG: state.tempGlobal.toFixed(2),
+                tempB: state.tempBody.toFixed(2),
+                budget: state.budget.toFixed(1),
+                pop: state.popularity,
+                reserve: state.reserve,
+                co2: state.co2,
+                tier: "predatory",
+                tierLabel: "⏱️ Omissão de Governança",
+                climateExp: "Sem ação pública, as emissões subiram +8 ppm e a temperatura avançou +0.12°C.",
+                physExp: "A falta de medidas de apoio reduziu a hidratação coletiva (-5%) e elevou o estresse térmico (+0.08°C).",
+                econExp: "Custo imediato R$ 0B por inação, mas nenhuma tecnologia limpa foi implementada neste ciclo.",
+                socExp: "A demora na resposta desagradou a população (-6% na Aprovação).",
+                profSummary: "A indecisão permitiu o avanço da entropia nos sistemas."
+            });
+
+            const fail = checkBifurcationFailure();
+            if (fail) {
+                showFinalReport(false, fail);
+                return;
+            }
+            advanceToNextCycle(`⏱️ Tempo de ${timeoutSecs}s esgotado! Sem ação governamental, a entropia aumentou (-6% Aprovação).`, "");
+        }
+
+        // =========================================================================
+        // 8. POLÍTICA FISCAL E DECRETOS EXECUTIVOS
+        // =========================================================================
+        function setTaxPolicy(level, silent = false) {
+            state.taxPolicy = level;
+            const cfg = TAX_CONFIG[level] || TAX_CONFIG.med;
+
+            const bLow  = document.getElementById('tax-low');
+            const bMed  = document.getElementById('tax-med');
+            const bHigh = document.getElementById('tax-high');
+            const offCls = "px-1.5 py-0.5 rounded bg-[#112016] border border-slate-700 text-slate-400 hover:text-white transition";
+            const onCls  = "px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500 text-emerald-300 font-bold transition";
+
+            if (bLow)  bLow.className  = level === 'low'  ? onCls : offCls;
+            if (bMed)  bMed.className  = level === 'med'  ? onCls : offCls;
+            if (bHigh) bHigh.className = level === 'high' ? onCls : offCls;
+
+            const lbl = document.getElementById('tax-mini-label');
+            if (lbl) lbl.innerText = cfg.txt;
+            if (!silent) updateAllHUD();
+        }
+
+        function enactDecree(type) {
+            if (decreeUsedThisCycle) {
+                setProfessorTerminalText("Lembrete: você já executou uma Ação de Gabinete neste ciclo! No próximo ciclo os comandos estarão liberados novamente.");
+                return;
+            }
+
+            if (type === 'subsidy') {
+                if (state.budget < 16) {
+                    setProfessorTerminalText("⚠️ Caixa insuficiente para Investir em Subsídio Hídrico/Térmico (Requer R$ 16 Bi)! Use 'Taxar Fóssil' ou aumente os Tributos para fazer caixa!", true);
+                    return;
+                }
+                state.budget = +(state.budget - 16).toFixed(1);
+                state.popularity = Math.min(100, state.popularity + 11);
+                state.reserve = Math.min(100, state.reserve + 8);
+                state.tempBody = applyRealisticBodyThermoregulation(-0.06, 'clean', state.reserve);
+                setProfessorTerminalText("💧 Investimento Social Executado (-R$ 16 Bi): ampliamos a distribuição de água e climatização popular (+8% Reserva Hídrica e +11% de Aprovação)!");
+            } else if (type === 'carbon_tax') {
+                state.budget = +(state.budget + 22).toFixed(1);
+                state.popularity = Math.max(10, state.popularity - 9);
+                state.co2 = Math.max(350, state.co2 - 8);
+                setProfessorTerminalText("🛢️ Taxação Sobre Combustíveis Fósseis Executada: arrecadamos +R$ 22 Bi imediatos para o orçamento e reduzimos -8 ppm de GEE (custou -9% de Aprovação pelo aumento nos combustíveis)!");
+            } else if (type === 'green_aid') {
+                if (state.budget < 18) {
+                    setProfessorTerminalText("⚠️ Caixa insuficiente para Investir em P&D / Títulos Verdes (Requer R$ 18 Bi)! Ajuste a alíquota de tributos ou taxe poluidores!", true);
+                    return;
+                }
+                state.budget = +(state.budget - 18).toFixed(1);
+                state.extraCleanBonus = +((state.extraCleanBonus || 0) + 5.0).toFixed(1);
+                state.popularity = Math.max(10, state.popularity - 4);
+                state.co2 = Math.max(350, state.co2 - 5);
+                state.albedo = +(state.albedo + 0.01).toFixed(2);
+                setProfessorTerminalText("⚡ Investimento em P&D e Títulos Verdes (-R$ 18 Bi): aumentamos o Dividendo Limpo permanente em +R$ 5,0 Bi/ciclo e cortamos -5 ppm de GEE (-4% Aprovação inicial pela austeridade)!");
+            }
+
+            decreeUsedThisCycle = true;
+            syncDecreeButtonsUI();
+            updateAllHUD();
+        }
+
+        function syncDecreeButtonsUI() {
+            ['dec-sub', 'dec-tax', 'dec-bio'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (decreeUsedThisCycle) el.classList.add('opacity-40', 'cursor-not-allowed');
+                else el.classList.remove('opacity-40', 'cursor-not-allowed');
+            });
+        }
+
+        // =========================================================================
+        // 9. ATUALIZAÇÃO DO HUD E TOLERÂNCIA CONTRA FIM DE JOGO PRECOCE
+        // =========================================================================
+        function updateAllHUD() {
+            const valBud = document.getElementById('val-budget');
+            const barBud = document.getElementById('bar-budget');
+            if (valBud) valBud.innerText = `R$ ${state.budget.toFixed(1).replace('.', ',')} Bi`;
+            const pctBud = Math.max(8, Math.min(100, (state.budget / 200) * 100));
+            if (barBud) barBud.style.width = `${pctBud}%`;
+
+            const cleanBadge = document.getElementById('clean-tech-badge');
+            if (cleanBadge) {
+                const totalBonus = ((state.cleanTechCount * 3.5) + (state.extraCleanBonus || 0)).toFixed(1).replace('.', ',');
+                cleanBadge.innerText = `Dividendo Limpo: +R$ ${totalBonus} Bi/ciclo`;
+            }
+
+            const valPop = document.getElementById('val-popularity');
+            const barPopThin = document.getElementById('bar-popularity-thin');
+            if (valPop) {
+                valPop.innerText = `${state.popularity}%`;
+                valPop.className = state.popularity < 30
+                    ? "text-sm sm:text-base font-bold text-rose-400 animate-pulse"
+                    : "text-sm sm:text-base font-bold text-[#4ade80]";
+            }
+            if (barPopThin) barPopThin.style.width = `${Math.max(5, Math.min(100, state.popularity))}%`;
+
+            const elTG = document.getElementById('val-tempGlobal');
+            const elCo2Top = document.getElementById('val-co2-top');
+            const elCo2In = document.getElementById('val-co2-inside');
+            const elAlb = document.getElementById('val-albedo-sub');
+            if (elTG) elTG.innerText = `${state.tempGlobal.toFixed(1)}°C`;
+            if (elCo2Top) elCo2Top.innerText = `GEE: ${state.co2} ppm`;
+            if (elCo2In) elCo2In.innerText = `GEE: ${state.co2} ppm`;
+            if (elAlb) elAlb.innerText = `Albedo (α): ${state.albedo.toFixed(2)}`;
+
+            const pctClimate = Math.max(10, Math.min(100, ((state.tempGlobal - 13.5) / (17.2 - 13.5)) * 100));
+            const barTG = document.getElementById('bar-tempGlobal');
+            const thumbClim = document.getElementById('slider-thumb-climate');
+            if (barTG) barTG.style.width = `${pctClimate}%`;
+            if (thumbClim) thumbClim.style.left = `calc(${pctClimate}% - 4px)`;
+
+            const elTB = document.getElementById('val-tempBody');
+            const elResTop = document.getElementById('val-reserve-top');
+            const elResBot = document.getElementById('val-reserve-bottom');
+            const elDiss = document.getElementById('val-diss-inline');
+            const barTB = document.getElementById('bar-tempBody');
+            if (elTB) elTB.innerText = `${state.tempBody.toFixed(1)}°C`;
+            if (elResTop) elResTop.innerText = `Reserva: ${state.reserve}%`;
+            if (elResBot) elResBot.innerText = `${state.reserve}%`;
+            if (elDiss) elDiss.innerText = `(Sudorese: ${state.dissipation}%)`;
+            if (barTB) barTB.style.width = `${Math.max(15, Math.min(100, state.reserve))}%`;
+        }
+
+        function checkBifurcationFailure() {
+            const cfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+            const hasManyBadInSequence = state.badDecisionStreak >= cfg.maxBadStreak;
+
+            if (state.tempGlobal > 17.4 || (hasManyBadInSequence && state.tempGlobal > 16.5)) {
+                return `Ponto de Bifurcação Climático Atingido: após várias decisões poluentes seguidas, a Temperatura Global chegou a ${state.tempGlobal.toFixed(2)}°C.`;
+            }
+            if (state.co2 > 520 || (hasManyBadInSequence && state.co2 > 485)) {
+                return `Saturação do Efeito Estufa: o acúmulo de emissões levou os GEE a ${state.co2} ppm, travando a dissipação infravermelha da Terra.`;
+            }
+            if (state.tempBody > 38.4 || (hasManyBadInSequence && state.tempBody > 37.9)) {
+                return `Colapso da Termorregulação Humana (Hipertermia): a Temperatura Corporal Interna subiu para ${state.tempBody.toFixed(2)}°C.`;
+            }
+            if (state.reserve < 20 || (hasManyBadInSequence && state.reserve < 32)) {
+                return `Crise Severa de Desidratação: a Reserva Hídrica e Metabólica caiu para ${state.reserve}%, impedindo a sudorese evaporativa (Q = m · Lᵥ).`;
+            }
+            if (state.budget < -30 || (hasManyBadInSequence && state.budget < -10)) {
+                return `Insolvência Fiscal: os prejuízos acumulados e a falta de eficiência energética levaram o orçamento a R$ ${state.budget.toFixed(1)} Bi.`;
+            }
+            if (state.popularity < 15 || (hasManyBadInSequence && state.popularity < 25)) {
+                return `Perda de Governabilidade: após decisões impopulares em sequência, a aprovação caiu para ${state.popularity}%.`;
+            }
+            return null;
+        }
+
+        // =========================================================================
+        // 10. RELATÓRIO FINAL DETALHADO (EXPLICAÇÃO DE CADA DECISÃO NOS 4 SETORES)
+        // =========================================================================
+        function showFinalReport(isVictory, failMessage) {
+            if (timerInterval) clearInterval(timerInterval);
+            isPaused = true;
+            syncPauseUI();
+
+            const modal = document.getElementById('modal-end');
+            const badge = document.getElementById('end-badge');
+            const title = document.getElementById('end-title');
+            const scoreEl = document.getElementById('end-score');
+            const analysisBox = document.getElementById('end-prof-analysis');
+            const histBox = document.getElementById('end-history');
+
+            const studentLabel = currentStudentName || "Estudante / Equipe";
+            const diffCfg = DIFFICULTY_SETTINGS[currentDifficulty] || DIFFICULTY_SETTINGS.med;
+            syncStudentNameUI();
+
+            const score = Math.max(0, Math.min(100, Math.round(
+                55
+                - Math.abs(state.tempGlobal - 15.0) * 16
+                - Math.abs(state.tempBody - 36.8) * 20
+                + (state.reserve - 60) * 0.35
+                + (state.popularity - 50) * 0.25
+                + (state.cleanTechCount * 3.5)
+            )));
+            if (scoreEl) scoreEl.innerText = `${score} / 100`;
+
+            if (isVictory) {
+                badge.className = "text-xs font-mono-tech uppercase px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/50";
+                badge.innerText = "ESTABILIDADE TERMODINÂMICA E SOCIAL ALCANÇADA (10 CICLOS)";
+                title.innerText = `Parabéns, ${studentLabel}! Equilíbrio Dinâmico Alcançado!`;
+                analysisBox.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#294231] text-xs font-mono-tech text-emerald-300">
+                        <span>👤 ESTUDANTE / EQUIPE: <strong class="text-white">${studentLabel}</strong></span>
+                        <span>🎯 DIFICULDADE: <strong class="text-white">${diffCfg.name}</strong></span>
+                        <span>📊 PONTUAÇÃO: <strong class="text-white">${score} / 100</strong></span>
+                    </div>
+                    <p><strong class="text-emerald-400">Parecer Final do Professor Gabriel para ${studentLabel}:</strong> Excelente trabalho! Ao longo dos 10 ciclos você compreendeu na prática como duas <strong>estruturas dissipativas abertas</strong> — o Clima Planetário e o Corpo Humano — dependem uma da outra para exportar entropia e manter sua organização.</p>
+                    <p>Você implementou <strong>${state.cleanTechCount} tecnologias limpas e sustentáveis</strong> (gerando um dividendo permanente de <strong>+R$ ${(state.cleanTechCount * 3.5 + (state.extraCleanBonus || 0)).toFixed(1).replace('.', ',')} Bi/ciclo</strong>), preservou a homeostase humana em <strong>${state.tempBody.toFixed(1)}°C</strong> (com <strong>${state.reserve}%</strong> de reserva hídrica para o calor latente do suor) e conteve a temperatura global em <strong>${state.tempGlobal.toFixed(2)}°C</strong>. Confira abaixo como cada uma das suas escolhas impactou os 4 setores!</p>
+                `;
+            } else {
+                badge.className = "text-xs font-mono-tech uppercase px-3 py-1 rounded-full bg-rose-950 text-rose-300 border border-rose-500/60";
+                badge.innerText = "PONTO DE BIFURCAÇÃO ULTRAPASSADO • FIM DE PARTIDA";
+                title.innerText = `Relatório de ${studentLabel}: Colapso Sistêmico`;
+                analysisBox.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[#294231] text-xs font-mono-tech text-rose-300">
+                        <span>👤 ESTUDANTE / EQUIPE: <strong class="text-white">${studentLabel}</strong></span>
+                        <span>🎯 DIFICULDADE: <strong class="text-white">${diffCfg.name}</strong></span>
+                        <span>📊 PONTUAÇÃO: <strong class="text-white">${score} / 100</strong></span>
+                    </div>
+                    <p class="text-rose-300 font-semibold">${failMessage}</p>
+                    <p><strong class="text-emerald-400">Análise Pedagógica do Professor Gabriel para ${studentLabel}:</strong> Na Física dos Sistemas Complexos, um sistema aguenta pequenos erros isolados, mas quando várias decisões poluentes ou de descaso com a saúde se acumulam em sequência, ocorre uma <strong>retroalimentação positiva</strong> que rompe a homeostase.</p>
+                    <p>Veja no dossiê detalhado abaixo o que aconteceu em cada decisão sua e como o investimento em tecnologias limpas e no comando fiscal poderia ter evitado esse desfecho:</p>
+                `;
+            }
+
+            document.getElementById('end-val-bud').innerText  = `R$ ${state.budget.toFixed(1)} Bi | ${state.popularity}%`;
+            document.getElementById('end-val-clim').innerText = `${state.tempGlobal.toFixed(2)}°C | ${state.co2} ppm | ${state.albedo.toFixed(2)}`;
+            document.getElementById('end-val-phys').innerText = `${state.tempBody.toFixed(2)}°C | ${state.reserve}%`;
+            document.getElementById('end-val-clean').innerText = `${state.cleanTechCount} (+R$ ${(state.cleanTechCount * 3.5 + (state.extraCleanBonus || 0)).toFixed(1).replace('.', ',')}B/ciclo)`;
+
+            histBox.innerHTML = decisionLog.map((d, idx) => {
+                const borderBadgeColor = d.tier === 'clean'
+                    ? 'border-emerald-500/50 bg-emerald-950/25'
+                    : (d.tier === 'neutral' ? 'border-amber-500/50 bg-amber-950/20' : 'border-rose-500/50 bg-rose-950/25');
+                const pillColor = d.tier === 'clean'
+                    ? 'bg-emerald-900/80 text-emerald-200 border-emerald-400/50'
+                    : (d.tier === 'neutral' ? 'bg-amber-900/80 text-amber-200 border-amber-400/50' : 'bg-rose-900/80 text-rose-200 border-rose-400/50');
+
+                return `
+                    <div class="p-3.5 rounded-2xl border ${borderBadgeColor} space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+                            <div>
+                                <span class="font-mono-tech font-bold text-emerald-300 text-xs">${idx + 1}. [${d.cycle}]</span>
+                                <strong class="text-white text-xs sm:text-sm ml-1">${d.scenarioTitle || 'Decisão de Governança'}</strong>
+                            </div>
+                            <span class="text-[10px] font-mono-tech px-2.5 py-0.5 rounded-full border ${pillColor}">
+                                ${d.tierLabel} (${d.cost})
+                            </span>
+                        </div>
+
+                        <div class="text-xs text-slate-100 font-medium">
+                            <span class="text-slate-400">Escolha tomada:</span> "${d.title}"
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 text-[11.5px] leading-relaxed">
+                            <div class="p-2 rounded-lg bg-black/40 border border-cyan-500/25">
+                                <strong class="text-cyan-300 block font-mono-tech text-[10.5px]">🌍 1. IMPACTO NO CLIMA PLANETÁRIO:</strong>
+                                <span class="text-slate-200">${d.climateExp}</span>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/40 border border-amber-500/25">
+                                <strong class="text-amber-300 block font-mono-tech text-[10.5px]">🧍 2. IMPACTO NA FISIOLOGIA HUMANA:</strong>
+                                <span class="text-slate-200">${d.physExp}</span>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/40 border border-emerald-500/25">
+                                <strong class="text-emerald-300 block font-mono-tech text-[10.5px]">💰 3. IMPACTO NO ORÇAMENTO E ENERGIA:</strong>
+                                <span class="text-slate-200">${d.econExp}</span>
+                            </div>
+                            <div class="p-2 rounded-lg bg-black/40 border border-purple-500/25">
+                                <strong class="text-purple-300 block font-mono-tech text-[10.5px]">👥 4. IMPACTO SOCIAL E POPULARIDADE:</strong>
+                                <span class="text-slate-200">${d.socExp}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10.5px] font-mono-tech text-slate-400">
+                            <span>📌 Comentário: <em class="text-slate-300 font-sans">${d.profSummary}</em></span>
+                            <span class="text-slate-300">Estado após ação: T.Global ${d.tempG}°C | Corpo ${d.tempB}°C | Água ${d.reserve}% | Caixa R$${d.budget}B | Pop ${d.pop}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            modal.classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 11. CONTROLES DE PAUSA, MODAIS E COMPARTILHAMENTO (QR CODE / PWA)
+        // =========================================================================
+        function togglePause() {
+            isPaused = !isPaused;
+            syncPauseUI();
+        }
+
+        function syncPauseUI() {
+            const btn = document.getElementById('inline-pause-btn');
+            if (!btn) return;
+            if (isPaused) {
+                btn.innerText = "▶ Retomar";
+                btn.className = "mt-1 px-2 py-0.5 rounded bg-amber-900/80 hover:bg-amber-800 border border-amber-400 text-[10px] font-mono-tech text-amber-200 block mx-auto transition shadow";
+            } else {
+                btn.innerText = "⏸ Pausar";
+                btn.className = "mt-1 px-2 py-0.5 rounded bg-[#14281c] hover:bg-[#1e3b29] border border-[#4a6b53]/70 text-[10px] font-mono-tech text-emerald-300 block mx-auto transition shadow";
+            }
+        }
+
+        function resetSimulation(showWelcome = false) {
+            document.getElementById('modal-end').classList.add('hidden');
+            document.getElementById('modal-random-event').classList.add('hidden');
+            if (showWelcome) {
+                welcomeScreenOpen = true;
+                document.getElementById('modal-start-screen').classList.remove('hidden');
+            }
+            initGame();
+        }
+
+        function openEpistemologyModal() {
+            pausedBeforeModal = isPaused;
+            isPaused = true;
+            syncPauseUI();
+            document.getElementById('modal-epistemology').classList.remove('hidden');
+        }
+
+        function closeEpistemologyModal() {
+            document.getElementById('modal-epistemology').classList.add('hidden');
+            if (!welcomeScreenOpen) {
+                isPaused = pausedBeforeModal;
+                syncPauseUI();
+            }
+        }
+
+        function openShareModal() {
+            pausedBeforeModal = isPaused;
+            isPaused = true;
+            syncPauseUI();
+            const modal = document.getElementById('modal-share');
+            const input = document.getElementById('share-url-input');
+            if (input && !input.value) {
+                input.value = window.location.href;
+            }
+            modal.classList.remove('hidden');
+            updateQRCodeFromInput();
+        }
+
+        function closeShareModal() {
+            document.getElementById('modal-share').classList.add('hidden');
+            if (!welcomeScreenOpen) {
+                isPaused = pausedBeforeModal;
+                syncPauseUI();
+            }
+        }
+
+        function updateQRCodeFromInput() {
+            const input = document.getElementById('share-url-input');
+            const box = document.getElementById('qrcode-box');
+            if (!input || !box) return;
+            const url = getCleanScannableUrl(input.value.trim());
+            const startInput = document.getElementById('start-share-url-input');
+            if (startInput && startInput.value !== url) startInput.value = url;
+            renderQRCodeIntoBox(box, url, 150);
+            const startBox = document.getElementById('start-qrcode-box');
+            if (startBox) renderQRCodeIntoBox(startBox, url, 128);
+        }
+
+        function getCleanScannableUrl(rawUrl) {
+            let candidate = (rawUrl || '').trim();
+            if (!candidate || candidate.startsWith('about:') || candidate.startsWith('data:') || candidate.startsWith('blob:')) {
+                if (window.location.href && window.location.href.startsWith('http')) {
+                    candidate = window.location.href;
+                } else {
+                    candidate = 'https://doissistemas.educacao.fisica';
+                }
+            }
+            return candidate;
+        }
+
+        function renderQRCodeIntoBox(container, url, sizePx) {
+            if (!container) return;
+            const targetUrl = getCleanScannableUrl(url);
+            container.innerHTML = '';
+
+            // 1. Renderiza em um <canvas> próprio e independente para impedir que o callback assíncrono do qrcode.js oculte o elemento (display: none)
+            let generatedLocal = false;
+            if (typeof QRCode !== 'undefined') {
+                try {
+                    const tempDiv = document.createElement('div');
+                    const qrInstance = new QRCode(tempDiv, {
+                        text: targetUrl,
+                        width: sizePx,
+                        height: sizePx,
+                        colorDark: "#000000",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.L
+                    });
+
+                    const outCanvas = document.createElement('canvas');
+                    outCanvas.width = sizePx;
+                    outCanvas.height = sizePx;
+                    outCanvas.style.width = `${sizePx}px`;
+                    outCanvas.style.height = `${sizePx}px`;
+                    outCanvas.style.display = 'block';
+                    outCanvas.style.imageRendering = 'pixelated';
+                    const ctx = outCanvas.getContext('2d');
+
+                    if (qrInstance && qrInstance._oQRCode) {
+                        const count = qrInstance._oQRCode.getModuleCount();
+                        const marginModules = 2;
+                        const totalModules = count + marginModules * 2;
+                        const cellSize = sizePx / totalModules;
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, sizePx, sizePx);
+                        ctx.fillStyle = '#000000';
+
+                        for (let r = 0; r < count; r++) {
+                            for (let c = 0; c < count; c++) {
+                                if (qrInstance._oQRCode.isDark(r, c)) {
+                                    const x = Math.floor((c + marginModules) * cellSize);
+                                    const y = Math.floor((r + marginModules) * cellSize);
+                                    const w = Math.ceil((c + marginModules + 1) * cellSize) - x;
+                                    const h = Math.ceil((r + marginModules + 1) * cellSize) - y;
+                                    ctx.fillRect(x, y, w, h);
+                                }
+                            }
+                        }
+                        container.appendChild(outCanvas);
+                        generatedLocal = true;
+                    } else {
+                        const srcCanvas = tempDiv.querySelector('canvas');
+                        if (srcCanvas) {
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillRect(0, 0, sizePx, sizePx);
+                            ctx.drawImage(srcCanvas, 0, 0, sizePx, sizePx);
+                            container.appendChild(outCanvas);
+                            generatedLocal = true;
+                        }
+                    }
+                } catch (e) {
+                    generatedLocal = false;
+                }
+            }
+
+            // 2. Fallback óptico caso a biblioteca externa não esteja carregada
+            if (!generatedLocal) {
+                const qrImg = document.createElement('img');
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=${sizePx * 2}x${sizePx * 2}&ecc=L&margin=8&data=${encodeURIComponent(targetUrl)}`;
+                qrImg.alt = "QR Code de Acesso";
+                qrImg.style.width = `${sizePx}px`;
+                qrImg.style.height = `${sizePx}px`;
+                qrImg.style.display = 'block';
+                qrImg.style.imageRendering = 'pixelated';
+                container.appendChild(qrImg);
+            }
+        }
+
+        function initStartScreenQRCode() {
+            const defaultUrl = getCleanScannableUrl(window.location.href);
+            const startInput = document.getElementById('start-share-url-input');
+            const modalInput = document.getElementById('share-url-input');
+            if (startInput && !startInput.value) startInput.value = defaultUrl;
+            if (modalInput && !modalInput.value) modalInput.value = defaultUrl;
+            const currentUrl = (startInput && startInput.value.trim()) ? startInput.value.trim() : defaultUrl;
+            const startBox = document.getElementById('start-qrcode-box');
+            renderQRCodeIntoBox(startBox, currentUrl, 128);
+
+            // Se a URL for longa (> 45 caracteres) e pública, encurta automaticamente para deixar o QR Code ainda mais fácil de ler
+            if (currentUrl.startsWith('http') && currentUrl.length > 45 && !currentUrl.includes('tinyurl.com')) {
+                shortenStartScreenUrl(true);
+            }
+        }
+
+        function syncStartScreenQRCode(val) {
+            const cleanUrl = getCleanScannableUrl(val);
+            const modalInput = document.getElementById('share-url-input');
+            if (modalInput) modalInput.value = cleanUrl;
+            const startBox = document.getElementById('start-qrcode-box');
+            renderQRCodeIntoBox(startBox, cleanUrl, 128);
+            const modalBox = document.getElementById('qrcode-box');
+            if (modalBox) renderQRCodeIntoBox(modalBox, cleanUrl, 150);
+        }
+
+        async function shortenStartScreenUrl(silent = false) {
+            const startInput = document.getElementById('start-share-url-input');
+            const btn = document.getElementById('btn-start-shorten');
+            if (!startInput) return;
+            const longUrl = getCleanScannableUrl(startInput.value.trim());
+            if (!silent && btn) btn.innerText = "Gerando...";
+            try {
+                const resp = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`);
+                if (resp.ok) {
+                    const shortText = (await resp.text()).trim();
+                    if (shortText.startsWith('http')) {
+                        startInput.value = shortText;
+                        syncStartScreenQRCode(shortText);
+                        const shortOut = document.getElementById('short-url-output');
+                        if (shortOut) shortOut.value = shortText;
+                    }
+                }
+            } catch (e) {}
+            if (!silent && btn) btn.innerText = "⚡ Encurtar Link";
+        }
+
+        function copyShareInput(inputId, fbId) {
+            const input = document.getElementById(inputId);
+            const fb = document.getElementById(fbId);
+            if (!input) return;
+            input.select();
+            document.execCommand('copy');
+            if (fb) {
+                fb.classList.remove('hidden');
+                setTimeout(() => fb.classList.add('hidden'), 2500);
+            }
+        }
+
+        async function generateShortLink() {
+            const input = document.getElementById('share-url-input');
+            const out = document.getElementById('short-url-output');
+            const btn = document.getElementById('btn-shorten');
+            if (!input || !out) return;
+            const longUrl = input.value.trim() || window.location.href;
+            if (btn) btn.innerText = "Gerando...";
+            try {
+                const resp = await fetch(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`);
+                if (resp.ok) {
+                    const shortText = await resp.text();
+                    out.value = shortText;
+                    input.value = shortText;
+                    updateQRCodeFromInput();
+                } else {
+                    out.value = longUrl;
+                }
+            } catch (e) {
+                out.value = longUrl;
+            }
+            if (btn) btn.innerText = "⚡ Gerar Link Curto";
+        }
+
+        function openProjectorMode() {
+            const startInput = document.getElementById('start-share-url-input');
+            const modalInput = document.getElementById('share-url-input');
+            const rawUrl = (startInput && startInput.value.trim())
+                ? startInput.value.trim()
+                : ((modalInput && modalInput.value.trim()) ? modalInput.value.trim() : window.location.href);
+            const url = getCleanScannableUrl(rawUrl);
+            const projBox = document.getElementById('qrcode-projector-box');
+            const projUrl = document.getElementById('projector-url-display');
+            if (projBox) {
+                renderQRCodeIntoBox(projBox, url, 280);
+            }
+            if (projUrl) projUrl.innerText = url;
+            document.getElementById('modal-projector').classList.remove('hidden');
+        }
+
+        function closeProjectorMode() {
+            document.getElementById('modal-projector').classList.add('hidden');
+        }
+
+        function downloadSingleFileHTML() {
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "dois-sistemas-desafio-estabilidade.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function triggerPWAInstall() {
+            const fb = document.getElementById('pwa-install-feedback');
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+            } else if (fb) {
+                fb.classList.remove('hidden');
+                fb.innerText = "Para instalar como App no celular: abra no navegador Chrome (Android) ou Safari (iOS), toque no menu de opções e selecione 'Adicionar à Tela Inicial' / 'Instalar Aplicativo'.";
+            }
+        }
+
+        window.onload = function () {
+            initGame();
+        };
+    </script>
+</body>
+</html>
